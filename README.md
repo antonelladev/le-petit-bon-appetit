@@ -13,9 +13,10 @@ Vista previa del sitio: [Bon Appetit en GitHub Pages](https://antonelladev.githu
 
 ## Funciones
 
-- Doce recetas dulces y cinco saladas, con ingredientes, preparación y tiempo estimado.
+- Doce recetas dulces y nueve saladas, con ingredientes, preparación y tiempo estimado.
 - Búsqueda instantánea y filtros para explorar los postres.
 - Recetas favoritas guardadas en el navegador.
+- Carrusel manual de inspiración con acceso directo a recetas destacadas.
 - Diseño responsive con crema, rosa pastel y acentos salvia, microinteracciones y soporte para movimiento reducido.
 - Identidad Bon Appétit integrada en la navegación, el pie de página y el favicon.
 - No requiere instalación, build ni dependencias externas.
@@ -52,7 +53,10 @@ git push origin main
 - Torta tres leches y mousse de chocolate: fotografías de Unsplash ([tres leches](https://unsplash.com/photos/a-slice-of-cake-topped-with-almonds-on-a-plate-maqrnb2wOYE), [mousse](https://unsplash.com/photos/slice-of-chocolate-mousse-on-saucer-VjsypADmzl8)).
 - Alfajores de maicena: Sara McCleary, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alfajores-de-maicena-biscuits-recipe.jpg), CC BY-SA 4.0.
 - Pascualina: Diosverde, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pascualina_(Uruguay).jpg), CC BY-SA 4.0.
-- Torta de fiambre: [James Harris en Unsplash](https://unsplash.com/photos/sliced-pie-on-white-ceramic-plate-vrNs8Y8exAQ). Las demás fotografías gastronómicas de Unsplash se usan bajo la [licencia de Unsplash](https://unsplash.com/license).
+- Torta de fiambre: [James Harris en Unsplash](https://unsplash.com/photos/sliced-pie-on-white-ceramic-plate-vrNs8Y8exAQ).
+- Empanadas de carne: Gmartin87, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Empanadas_argentinas.jpg), CC BY-SA 4.0. Pastel de papas: Marco Antonio Correa Flores, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pastel_de_Papas.jpg), CC BY-SA 4.0.
+- Lasaña y tarta salada: fotografías de [Anbinh Pho](https://unsplash.com/photos/lasagna-with-tomato-sauce-and-cheese-on-a-plate-5r4vIPqb6GA) y [David B Townsend](https://unsplash.com/photos/cooked-food-on-black-cooking-pan-lJLXlh7KT38), respectivamente.
+- Las demás fotografías gastronómicas de Unsplash se usan bajo la [licencia de Unsplash](https://unsplash.com/license).
 
 ## Licencia
 

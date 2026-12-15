@@ -121,12 +121,46 @@ const savoryRecipes = [
     image: 'https://images.unsplash.com/photo-1636475735446-bfc801fa6f2c?auto=format&fit=crop&w=900&q=82',
     ingredients: ['400 g de harina', '4 huevos', '150 g de jamón cocido', '200 g de muzzarella', '2 cucharadas de queso crema', 'Sal y pimienta', 'Salsa de tomate o crema para servir'],
     steps: ['Amasa la harina con los huevos y una pizca de sal hasta tener una masa lisa. Deja descansar 30 minutos.', 'Pica el jamón y la muzzarella, mezcla con el queso crema y condimenta.', 'Estira la masa, rellena los moldes de sorrentinos y sella bien los bordes.', 'Cocina en abundante agua hirviendo con sal hasta que floten. Sirve con tu salsa favorita.']
+  },
+  {
+    id: 'empanadas', title: 'Empanadas de carne', tag: 'Doraditas al horno', category: 'horno', time: 65,
+    description: 'Relleno jugoso de carne, cebolla y especias, envuelto en una masa dorada.',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/6/62/Empanadas_argentinas.jpg',
+    ingredients: ['12 tapas para empanadas', '500 g de carne picada', '2 cebollas', '2 huevos duros', '½ cucharadita de comino', '1 cucharadita de pimentón', 'Sal, pimienta y aceite'],
+    steps: ['Dora las cebollas picadas en un poco de aceite. Agrega la carne y cocina hasta que cambie de color.', 'Condimenta con comino, pimentón, sal y pimienta. Deja enfriar y mezcla con los huevos picados.', 'Rellena las tapas, humedece los bordes y ciérralas con un repulgue firme.', 'Acomoda en una placa y hornea a 200 °C durante 20–25 minutos, hasta que estén doradas.']
+  },
+  {
+    id: 'tarta-zapallitos', title: 'Tarta de zapallitos', tag: 'Verduras de temporada', category: 'verduras', time: 60,
+    description: 'Zapallitos tiernos, cebolla y queso en una tarta simple para compartir.',
+    image: 'https://images.unsplash.com/photo-1612477491914-a2f46ef8586e?auto=format&fit=crop&w=900&q=82',
+    ingredients: ['1 tapa de masa para tarta', '5 zapallitos', '1 cebolla', '3 huevos', '150 g de queso cremoso', '2 cucharadas de queso rallado', 'Sal, pimienta y aceite'],
+    steps: ['Corta los zapallitos y la cebolla en cubos. Saltéalos con aceite hasta que estén tiernos y escurre el líquido.', 'Bate los huevos con el queso rallado, sal y pimienta. Mezcla con las verduras.', 'Forra una tartera con la masa y vuelca el relleno. Distribuye el queso cremoso en trocitos.', 'Hornea a 180 °C durante 35–40 minutos, hasta que el centro esté firme y la superficie dorada.']
+  },
+  {
+    id: 'lasagna', title: 'Lasaña casera', tag: 'Para una mesa grande', category: 'pastas', time: 90,
+    description: 'Capas de pasta, salsa de tomate y una bechamel suave gratinada al horno.',
+    image: 'https://images.unsplash.com/photo-1760390952710-b0e010ec4e50?auto=format&fit=crop&w=900&q=82',
+    ingredients: ['12 láminas de lasaña', '500 g de carne picada', '1 cebolla', '500 ml de salsa de tomate', '40 g de manteca', '40 g de harina', '500 ml de leche', '150 g de queso para gratinar'],
+    steps: ['Dora la cebolla, agrega la carne y cocina. Incorpora la salsa de tomate y cocina 15 minutos.', 'Para la bechamel, derrite la manteca, agrega la harina y luego la leche poco a poco, revolviendo hasta espesar.', 'En una fuente alterna salsa, láminas de pasta y bechamel. Termina con queso rallado.', 'Hornea a 190 °C durante 35–40 minutos. Deja reposar 10 minutos antes de servir.']
+  },
+  {
+    id: 'pastel-papas', title: 'Pastel de papas', tag: 'Bien casero', category: 'horno', time: 80,
+    description: 'Un relleno sabroso de carne bajo una capa suave de puré gratinado.',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/4/48/Pastel_de_Papas.jpg',
+    ingredients: ['1 kg de papas', '500 g de carne picada', '1 cebolla', '2 huevos duros', '½ taza de leche', '40 g de manteca', 'Aceitunas a gusto', 'Sal, pimienta y pimentón'],
+    steps: ['Hierve las papas hasta que estén tiernas. Pisa con leche, manteca y sal para hacer un puré.', 'Dora la cebolla, agrega la carne y condimenta con sal, pimienta y pimentón.', 'En una fuente coloca la carne, suma huevo duro y aceitunas picadas, y cubre con el puré.', 'Marca la superficie con un tenedor y hornea a 200 °C durante 20 minutos, hasta dorar.']
   }
 ];
 const allRecipes = [...recipes, ...savoryRecipes];
 
 const grid = document.querySelector('#recipe-grid');
 const savoryGrid = document.querySelector('#savory-grid');
+const carouselTrack = document.querySelector('#recipe-carousel');
+const carouselStatus = document.querySelector('#carousel-status');
+const carouselPrev = document.querySelector('#carousel-prev');
+const carouselNext = document.querySelector('#carousel-next');
+const carouselIds = ['pavlova', 'pascualina', 'chocotorta', 'ñoquis', 'alfajores', 'lasagna', 'torta-fiambre', 'chaja', 'empanadas'];
+let carouselIndex = 0;
 const search = document.querySelector('#search');
 const chips = [...document.querySelectorAll('.filter-chip')];
 const empty = document.querySelector('.empty-state');
@@ -185,6 +219,41 @@ function renderSavory() {
     </article>`).join('');
 }
 
+function renderCarousel() {
+  const picks = carouselIds.map(id => allRecipes.find(recipe => recipe.id === id)).filter(Boolean);
+  carouselTrack.innerHTML = picks.map((recipe, index) => `
+    <article class="carousel-card" style="--slide-index:${index}">
+      <div class="carousel-image"><img src="${recipe.image}" alt="${recipe.title}" loading="lazy"><span class="carousel-label">${savoryRecipes.includes(recipe) ? 'Salada' : 'Dulce'}</span><span class="carousel-number">${String(index + 1).padStart(2, '0')}</span></div>
+      <div class="carousel-copy"><p class="carousel-meta">${recipe.tag} <span>◷ ${recipe.time} min</span></p><h3>${recipe.title}</h3><p>${recipe.description}</p><button class="text-link" data-recipe="${recipe.id}">Ver receta <span>→</span></button></div>
+    </article>`).join('');
+  updateCarousel();
+}
+
+function updateCarousel() {
+  const slides = [...carouselTrack.querySelectorAll('.carousel-card')];
+  const first = slides[0];
+  if (!first) return;
+  const gap = parseFloat(getComputedStyle(carouselTrack).columnGap || '0');
+  const distance = first.getBoundingClientRect().width + gap;
+  const visibleCount = Math.max(1, Math.floor((carouselTrack.clientWidth + gap) / distance));
+  const lastIndex = Math.max(0, slides.length - visibleCount);
+  carouselIndex = Math.max(0, Math.min(lastIndex, Math.round(carouselTrack.scrollLeft / distance)));
+  carouselStatus.textContent = `${String(carouselIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+  carouselPrev.disabled = carouselIndex === 0;
+  carouselNext.disabled = carouselIndex >= lastIndex;
+}
+
+function moveCarousel(direction) {
+  const first = carouselTrack.querySelector('.carousel-card');
+  if (!first) return;
+  const gap = parseFloat(getComputedStyle(carouselTrack).columnGap || '0');
+  const distance = first.getBoundingClientRect().width + gap;
+  const visibleCount = Math.max(1, Math.floor((carouselTrack.clientWidth + gap) / distance));
+  const lastIndex = Math.max(0, carouselTrack.children.length - visibleCount);
+  const targetIndex = Math.max(0, Math.min(lastIndex, carouselIndex + direction));
+  carouselTrack.scrollTo({ left: targetIndex * distance, behavior: 'smooth' });
+}
+
 function toggleSave(id) {
   saved.has(id) ? saved.delete(id) : saved.add(id);
   localStorage.setItem('bonappetit-saved', JSON.stringify([...saved]));
@@ -216,7 +285,14 @@ const handleGridClick = event => {
 };
 grid.addEventListener('click', handleGridClick);
 savoryGrid.addEventListener('click', handleGridClick);
-document.querySelector('.feature-card [data-recipe]').addEventListener('click', event => showRecipe(event.currentTarget.dataset.recipe));
+carouselTrack.addEventListener('click', event => {
+  const button = event.target.closest('[data-recipe]');
+  if (button) showRecipe(button.dataset.recipe);
+});
+carouselPrev.addEventListener('click', () => moveCarousel(-1));
+carouselNext.addEventListener('click', () => moveCarousel(1));
+carouselTrack.addEventListener('scroll', updateCarousel, { passive: true });
+window.addEventListener('resize', updateCarousel);
 search.addEventListener('input', render);
 chips.forEach(chip => chip.addEventListener('click', () => {
   activeFilter = chip.dataset.filter;
@@ -255,7 +331,7 @@ window.addEventListener('scroll', updateProgress, { passive: true });
 window.addEventListener('resize', updateProgress);
 updateProgress();
 
-const revealTargets = document.querySelectorAll('.featured, .recipe-section, .note-section, .site-footer, .feature-card, .section-heading');
+const revealTargets = document.querySelectorAll('.inspiration-section, .recipe-section, .note-section, .site-footer, .section-heading');
 if ('IntersectionObserver' in window) {
   revealTargets.forEach(element => element.classList.add('reveal-target'));
   const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -269,3 +345,4 @@ if ('IntersectionObserver' in window) {
 }
 render();
 renderSavory();
+renderCarousel();

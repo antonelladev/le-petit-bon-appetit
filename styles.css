@@ -170,3 +170,66 @@ body{background:var(--paper);color:var(--ink)}
   .empty-flower{animation:none}
   .brand-symbol,.recipe-card,.card-tag,.saved-toggle b,.footer-brand img{transition:none}
 }
+
+/* Carrusel editorial: movimiento por elección, con una tarjeta a la vista en móvil */
+.inspiration-section{position:relative;overflow:hidden;padding:78px 0 66px;background:#f7f1e7;border-block:1px solid #e8dfd1}
+.inspiration-section::before{content:"✳";position:absolute;right:6%;top:35px;color:#b4c1a8;font:25px var(--serif);animation:twinkle 5s ease-in-out infinite}
+.inspiration-heading{align-items:end;margin-bottom:28px}
+.carousel-tools{display:flex;align-items:center;gap:9px;color:#596c52;font-size:10px;letter-spacing:.12em}
+.carousel-tools>span{min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
+.carousel-arrow{width:39px;height:39px;border:1px solid #b8c6ae;border-radius:50%;background:#fbf8ef;color:#52694d;cursor:pointer;transition:background .22s,color .22s,transform .22s,border-color .22s}
+.carousel-arrow:hover:not(:disabled){background:#5a7053;border-color:#5a7053;color:#fff;transform:translateY(-2px) rotate(-5deg)}
+.carousel-arrow:active:not(:disabled){transform:scale(.93)}
+.carousel-arrow:disabled{opacity:.38;cursor:default}
+.carousel-track{display:flex;gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:5px 3px 18px;scrollbar-width:none}
+.carousel-track::-webkit-scrollbar{display:none}
+.carousel-card{position:relative;display:flex;flex:0 0 calc((100% - 40px)/3);min-width:0;flex-direction:column;scroll-snap-align:start;background:#fffcf5;border:1px solid #e6ddcf;border-radius:16px;overflow:hidden;box-shadow:0 4px 12px #4d40330a;animation:carousel-enter .55s calc(var(--slide-index)*55ms) both;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.carousel-card:hover{transform:translateY(-5px);border-color:#c7d2bb;box-shadow:0 15px 27px #4f63431a}
+.carousel-image{position:relative;aspect-ratio:1.55;background:#e8e1d6;overflow:hidden}
+.carousel-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .45s}
+.carousel-card:hover .carousel-image img{transform:scale(1.045);filter:saturate(1.05)}
+.carousel-label{position:absolute;left:14px;top:14px;padding:7px 11px;border:1px solid #d8dfcf;border-radius:2px 9px 2px 9px;background:#f7f4eb;color:#53694c;font-size:9px;letter-spacing:.06em}
+.carousel-number{position:absolute;right:13px;bottom:10px;color:#fff;font-family:var(--serif);font-size:24px;text-shadow:0 2px 8px #201a1866}
+.carousel-copy{padding:18px 19px 17px}
+.carousel-meta{display:flex;justify-content:space-between;gap:10px;margin:0 0 8px;color:#596d52;font-size:9px;letter-spacing:.04em}
+.carousel-meta span{white-space:nowrap;color:#5f6556}
+.carousel-copy h3{margin:0 0 7px;color:#49372f;font-size:23px;line-height:1.2}
+.carousel-copy>p:not(.carousel-meta){min-height:38px;margin:0 0 7px;color:#655d54;font-size:11px;line-height:1.65}
+.inspiration-foot{display:flex;align-items:center;justify-content:space-between;padding-top:8px;color:#5e6755;font:italic 14px var(--serif)}
+.inspiration-foot .text-link{font:11px var(--sans)}
+.footer-compact-brand{gap:8px;min-width:0}
+.footer-compact-brand .brand-symbol{width:38px;height:38px}
+.footer-compact-brand .brand-name{font-size:14px}
+.footer-compact-brand .brand-tagline{font-size:8px}
+#inspiracion,#recetas,#salado,#sobre{scroll-margin-top:28px}
+@keyframes carousel-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){
+  .inspiration-section{padding:68px 0 58px}
+  .carousel-card{flex-basis:calc((100% - 20px)/2)}
+  .carousel-copy{padding:16px}
+}
+@media(max-width:600px){
+  .inspiration-section{padding:55px 0 43px}
+  .inspiration-section::before{right:20px;top:25px;font-size:19px}
+  .inspiration-heading{align-items:center;gap:18px}
+  .inspiration-heading h2{font-size:30px}
+  .carousel-tools{gap:6px}
+  .carousel-arrow{width:35px;height:35px}
+  .carousel-track{gap:13px;margin-right:-19px;padding-right:19px}
+  .carousel-card{flex-basis:84%;border-radius:14px}
+  .carousel-image{aspect-ratio:1.45}
+  .carousel-copy{padding:15px 15px 13px}
+  .carousel-copy h3{font-size:21px}
+  .carousel-copy>p:not(.carousel-meta){min-height:auto}
+  .inspiration-foot{align-items:flex-start;gap:8px;flex-direction:column;padding-top:1px;font-size:13px}
+  .footer-compact-brand .brand-symbol{width:34px;height:34px}
+  .footer-compact-brand .brand-name{font-size:13px}
+  .footer-compact-brand .brand-tagline{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .inspiration-section::before{animation:none}
+  .carousel-track{scroll-behavior:auto}
+  .carousel-card{animation:none;transition:none}
+  .carousel-image img{transition:none}
+  .carousel-arrow{transition:none}
+}
