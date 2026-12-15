@@ -2,7 +2,7 @@ const recipes = [
   {
     id: 'chaja', title: 'Postre chajá', tag: 'Favorito de Linda', category: 'fruta', time: 80,
     description: 'Bizcochuelo liviano, crema, duraznos y merengue crocante. Un clásico uruguayo para celebrar.',
-    image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=760&q=82',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Torta_chaj%C3%A1.jpg/960px-Torta_chaj%C3%A1.jpg',
     ingredients: ['1 bizcochuelo de vainilla de 20 cm', '400 ml de crema para batir, bien fría', '3 cucharadas de azúcar', '1 lata de duraznos en almíbar', '150 g de merenguitos secos', 'Almíbar de los duraznos, para humedecer'],
     steps: ['Corta el bizcochuelo en tres capas. Escurre los duraznos y reserva el almíbar.', 'Bate la crema con el azúcar hasta que forme picos suaves. Corta los duraznos en láminas.', 'Humedece la primera capa con almíbar. Alterna crema, duraznos y bizcochuelo; cubre todo con crema.', 'Rompe los merenguitos por encima y alrededor. Refrigera al menos 3 horas antes de servir.']
   },
@@ -54,6 +54,34 @@ const recipes = [
     image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=760&q=82',
     ingredients: ['1 bizcochuelo de vainilla', '200 ml de leche evaporada', '200 ml de leche condensada', '150 ml de crema de leche', '250 ml de crema para batir', 'Canela o frutillas para decorar'],
     steps: ['Pincha el bizcochuelo ya frío por toda la superficie con un tenedor.', 'Mezcla la leche evaporada, condensada y crema. Vierte despacio sobre la torta.', 'Tapa y refrigera por al menos 4 horas para que absorba bien.', 'Bate la crema hasta que forme picos suaves, cubre la torta y termina con canela o fruta.']
+  },
+  {
+    id: 'pavlova', title: 'Pavlova de frutilla', tag: 'Merengue y fruta', category: 'fruta', time: 210,
+    description: 'Merengue crocante por fuera y suave por dentro, crema batida y frutillas frescas.',
+    image: 'https://images.unsplash.com/photo-1641848373434-67a0dd5f9110?auto=format&fit=crop&w=1000&q=85',
+    ingredients: ['4 claras de huevo a temperatura ambiente', '220 g de azúcar', '1 cucharadita de almidón de maíz', '1 cucharadita de jugo de limón', '250 ml de crema para batir', '300 g de frutillas frescas'],
+    steps: ['Bate las claras hasta que formen picos. Agrega el azúcar de a poco hasta obtener un merengue firme y brillante.', 'Incorpora el almidón y el limón. Forma un disco alto sobre papel de horno.', 'Hornea a 120 °C durante 90 minutos. Apaga el horno y deja que enfríe adentro.', 'Bate la crema, colócala sobre el merengue frío y termina con frutillas.']
+  },
+  {
+    id: 'alfajores', title: 'Alfajores de maicena', tag: 'Para la merienda', category: 'clasico', time: 50,
+    description: 'Tapitas suaves que se deshacen, dulce de leche y coco en los bordes.',
+    image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=760&q=82',
+    ingredients: ['200 g de manteca a temperatura ambiente', '150 g de azúcar', '3 yemas', '200 g de almidón de maíz', '100 g de harina', '1 cucharadita de polvo de hornear', 'Dulce de leche repostero y coco rallado'],
+    steps: ['Bate la manteca con el azúcar. Agrega las yemas de a una.', 'Incorpora almidón, harina y polvo de hornear tamizados. Une sin amasar.', 'Estira la masa, corta círculos y hornea a 170 °C durante 8–10 minutos, sin dejar que doren.', 'Cuando estén fríos, rellena con dulce de leche y pasa los bordes por coco rallado.']
+  },
+  {
+    id: 'mousse', title: 'Mousse de chocolate', tag: 'Suave y aireada', category: 'chocolate', time: 25,
+    description: 'Chocolate intenso en una mousse liviana, lista para descansar en la heladera.',
+    image: 'https://images.unsplash.com/photo-1511715112108-9accb0ba4e9f?auto=format&fit=crop&w=760&q=82',
+    ingredients: ['200 g de chocolate semiamargo', '3 huevos, separados', '30 g de azúcar', '200 ml de crema para batir', 'Una pizca de sal', 'Rulos de chocolate para servir'],
+    steps: ['Derrite el chocolate a baño María y deja que entibie.', 'Bate las yemas con el azúcar e incorpóralas al chocolate.', 'Bate las claras con una pizca de sal hasta que estén firmes. Bate la crema aparte.', 'Integra primero la crema y luego las claras con movimientos envolventes. Refrigera 4 horas.']
+  },
+  {
+    id: 'apple-crumble', title: 'Crumble de manzana', tag: 'Tibio y especiado', category: 'fruta', time: 55,
+    description: 'Manzanas tiernas con canela y una cubierta dorada de avena y manteca.',
+    image: 'https://images.unsplash.com/photo-1568571780765-9276ac8b75a2?auto=format&fit=crop&w=760&q=82',
+    ingredients: ['4 manzanas verdes', '2 cucharadas de azúcar rubia', '1 cucharadita de canela', '100 g de harina', '80 g de avena', '90 g de manteca fría', 'Helado de vainilla para acompañar'],
+    steps: ['Corta las manzanas en cubos y mézclalas con azúcar y canela. Ponlas en una fuente.', 'Une harina, avena y manteca fría con los dedos hasta formar migas.', 'Reparte el crumble por encima y hornea a 180 °C durante 35–40 minutos.', 'Sirve tibio, solo o con una cucharada de helado de vainilla.']
   }
 ];
 

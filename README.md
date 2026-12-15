@@ -12,7 +12,7 @@ La portada sigue una dirección editorial rosa claro. La captura final se añadi
 
 ## Funciones
 
-- Ocho recetas de postres, con tiempo, categoría y descripción.
+- Doce recetas de postres, con tiempo, categoría y descripción.
 - Búsqueda instantánea y filtros por tipo de plato.
 - Panel de detalle con ingredientes e instrucciones.
 - Diseño responsive, animaciones sutiles y soporte para movimiento reducido.
@@ -46,3 +46,8 @@ GitHub Pages publicará el sitio en unos minutos en <https://antonelladev.github
 ## Licencia
 
 Distribuido bajo la licencia MIT. Consulta [LICENSE](LICENSE).
+
+## Créditos de imágenes
+
+- Pavlova de frutilla: [Léo Roza en Unsplash](https://unsplash.com/photos/a-cake-covered-in-whipped-cream-and-fresh-strawberries-sCEtO9f9iT0).
+- Postre chajá: [Muago en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Torta_chaj%C3%A1.jpg), licencia CC0.
