@@ -30,15 +30,18 @@ Luego visita <http://localhost:8000>.
 
 ## Publicar en GitHub Pages
 
-1. Crea un repositorio en GitHub y conecta el remoto:
-   ```bash
-   git remote add origin https://github.com/USUARIO/NOMBRE-REPO.git
-   git push -u origin main
-   ```
-2. En el repositorio, abre **Settings → Pages**.
-3. En **Build and deployment**, elige **Deploy from a branch**, selecciona `main` y `/ (root)`, y guarda.
+El proyecto ya está conectado a [`antonelladev/le-petit-bon-appetit`](https://github.com/antonelladev/le-petit-bon-appetit). Para activar Pages:
 
-GitHub Pages publicará el sitio en unos minutos. Reemplaza `USUARIO/NOMBRE-REPO` por la URL real de tu repositorio.
+1. Abre **Settings → Pages** en el repositorio.
+2. En **Build and deployment**, elige **Deploy from a branch**, selecciona `main` y `/ (root)`, y guarda.
+3. Si haces cambios locales después, súbelos con:
+   ```bash
+   git add .
+   git commit -m "feat: describe el cambio"
+   git push origin main
+   ```
+
+GitHub Pages publicará el sitio en unos minutos en <https://antonelladev.github.io/le-petit-bon-appetit/>.
 
 ## Licencia
 
