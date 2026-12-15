@@ -1,6 +1,6 @@
-# Migas & Mora 🍓
+# Bon Appetit 🍰
 
-Un pequeño recetario digital para cocinar algo rico, sin apuro. Migas & Mora reúne recetas caseras, ideas de temporada y antojos dulces en una experiencia editorial, cálida y adaptable a cualquier pantalla.
+Un recetario dulce para cocinar con cariño. Bon Appetit reúne postres caseros y clásicos de sobremesa, con recetas paso a paso preparadas por Linda.
 
 [![Sitio estático](https://img.shields.io/badge/sitio-est%C3%A1tico-f4c5d1?style=flat-square)](#)
 [![Sin dependencias](https://img.shields.io/badge/dependencias-ninguna-74816f?style=flat-square)](#)
@@ -8,11 +8,11 @@ Un pequeño recetario digital para cocinar algo rico, sin apuro. Migas & Mora re
 
 ## Capturas
 
-La portada sigue una dirección editorial inspirada en la referencia compartida. La captura final se añadirá al abrir el sitio en un navegador, ya que esta sesión no permite capturar páginas locales.
+La portada sigue una dirección editorial rosa claro. La captura final se añadirá al abrir el sitio en un navegador, ya que esta sesión no permite capturar páginas locales.
 
 ## Funciones
 
-- Recetas destacadas con tiempo, categoría y descripción.
+- Ocho recetas de postres, con tiempo, categoría y descripción.
 - Búsqueda instantánea y filtros por tipo de plato.
 - Panel de detalle con ingredientes e instrucciones.
 - Diseño responsive, animaciones sutiles y soporte para movimiento reducido.

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbf8f3">
-  <meta name="description" content="Recetas de todos los días, con un pequeño toque especial. Descubre ideas dulces y saladas en Migas & Mora.">
-  <title>Migas & Mora — recetas para disfrutar despacio</title>
+  <meta name="theme-color" content="#fff9f9">
+  <meta name="description" content="Postres caseros, clásicos y favoritos de Bon Appetit. Recetas para compartir, preparadas con cariño por Linda.">
+  <title>Bon Appetit — postres para compartir</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -13,47 +13,48 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="announcement"><span>Un recetario para los días comunes y los especiales</span><span class="announcement-sparkle">✳</span></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="announcement"><span>Un rincón dulce para compartir</span><span class="announcement-sparkle">✳</span></div>
   <header class="site-header">
-    <a class="brand" href="#inicio" aria-label="Migas y Mora, inicio"><span class="brand-mark">m<span>·</span></span><span class="brand-name">migas <i>&</i> mora</span></a>
-    <nav class="main-nav" aria-label="Navegación principal"><a href="#recetas">Recetas</a><a href="#nota">La nota del día</a><a href="#sobre">Sobre el blog</a></nav>
-    <a class="header-cta" href="#recetas">A cocinar <span>↗</span></a>
+    <a class="brand" href="#inicio" aria-label="Bon Appetit, inicio"><span class="brand-mark">B<span>·</span></span><span class="brand-name">Bon <i>Appetit</i></span></a>
+    <nav class="main-nav" aria-label="Navegación principal"><a href="#recetas">Los postres</a><a href="#nota">La favorita</a><a href="#sobre">Nuestra cocina</a></nav>
+    <a class="header-cta" href="#recetas">A lo dulce <span>↗</span></a>
     <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
   </header>
   <main id="inicio">
     <section class="hero wrap">
       <div class="hero-copy">
-        <p class="hero-script">El recetario de casa</p>
+        <p class="hero-script">Un dulce momento</p>
         <h1>Bon appétit</h1>
         <span class="hero-rule" aria-hidden="true"></span>
-        <p class="hero-description">Bienvenidos a mi recetario digital. Un espacio dedicado al amor por la cocina, los aromas nostálgicos y los sabores que abrazan el alma. Aquí encontrarás desde postres clásicos hasta preparaciones tradicionales explicadas paso a paso.</p>
-        <a class="button button-dark" href="#recetas">Explora las recetas <span>↘</span></a>
+        <p class="hero-description">Postres que saben a sobremesa larga, a recetas de familia y a ese primer bocado que siempre alegra el día. Clásicos caseros para preparar, compartir y volver a disfrutar.</p>
+        <a class="button button-dark" href="#recetas">Descubre algo dulce <span>↘</span></a>
       </div>
-      <div class="hero-art" aria-label="Una mesa cálida con una tarta de frutas" role="img">
-        <div class="hero-photo"></div><div class="hero-sticker"><span>para<br>disfrutar</span><b>✳</b></div><div class="hero-caption"><span>Un clásico con un giro</span><span>01 / 04</span></div>
+      <div class="hero-art" aria-label="Una mesa cálida con un postre casero" role="img">
+        <div class="hero-photo"></div><div class="hero-sticker"><span>hecho<br>con amor</span><b>✳</b></div><div class="hero-caption"><span>Siempre queda espacio para el postre</span><span>♡</span></div>
       </div>
-      <div class="hero-bottom"><span>COCINAR TAMBIÉN ES CUIDARSE</span><span class="scroll-cue">DESLIZA PARA DESCUBRIR <b>↓</b></span></div>
+      <div class="hero-bottom"><span>POSTRES CASEROS, RECUERDOS BONITOS</span><span class="scroll-cue">DESLIZA PARA DESCUBRIR <b>↓</b></span></div>
     </section>
     <section class="featured wrap" id="nota">
-      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> Un buen comienzo</p><h2>La mesa de hoy</h2></div><p>Algo rico no tiene que ser<br>complicado.</p></div>
+      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> Para empezar por algo rico</p><h2>La favorita de Linda</h2></div><p>Un clásico para servir<br>bien fresquito.</p></div>
       <article class="feature-card">
         <div class="feature-image"><span class="image-label">Favorita de la semana</span></div>
-        <div class="feature-content"><p class="eyebrow">Dulce · Para compartir</p><h3>Budín de limón<br>con glaseado suave</h3><p class="feature-description">Miga tierna, perfume a limón y una capa brillante que se quiebra apenas. De esos que mejoran cualquier tarde.</p><div class="recipe-meta"><span>◷ 55 min</span><span>♡ Fácil</span><span>↗ 8 porciones</span></div><button class="text-link" data-recipe="lemon-loaf">Ver receta completa <span>→</span></button></div>
-        <div class="feature-doodle">hecho<br>con amor <span>♡</span></div>
+        <div class="feature-content"><p class="eyebrow">Postre uruguayo · Para compartir</p><h3>Postre chajá</h3><p class="feature-description">Bizcochuelo liviano, crema batida, duraznos y merengue crocante. Un postre de celebración que se disfruta mejor en buena compañía.</p><div class="recipe-meta"><span>◷ 1 h 20 min</span><span>♡ Intermedio</span><span>↗ 8 porciones</span></div><button class="text-link" data-recipe="chaja">Ver receta completa <span>→</span></button></div>
+        <div class="feature-doodle">hecho por<br>Linda <span>♡</span></div>
       </article>
     </section>
     <section class="recipe-section" id="recetas">
       <div class="wrap">
-        <div class="section-heading recipe-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> El recetario</p><h2>¿Qué se te antoja?</h2></div><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Busca un ingrediente…" aria-label="Buscar recetas"><kbd>↵</kbd></label></div>
-        <div class="filter-row"><div class="filters" role="group" aria-label="Filtrar recetas"><button class="filter-chip active" data-filter="todas">Todas <span>06</span></button><button class="filter-chip" data-filter="salado">Saladito</button><button class="filter-chip" data-filter="dulce">Dulce</button><button class="filter-chip" data-filter="rapido">En un ratito</button></div><button class="saved-toggle" aria-pressed="false"><span>♡</span> Mis guardadas <b id="saved-count">0</b></button></div>
+        <div class="section-heading recipe-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> El recetario de Bon Appetit</p><h2>¿Qué postre hacemos?</h2></div><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Busca tu antojo…" aria-label="Buscar postres"><kbd>↵</kbd></label></div>
+        <div class="filter-row"><div class="filters" role="group" aria-label="Filtrar postres"><button class="filter-chip active" data-filter="todas">Todos <span>08</span></button><button class="filter-chip" data-filter="chocolate">Con chocolate</button><button class="filter-chip" data-filter="fruta">Con fruta</button><button class="filter-chip" data-filter="frio">Bien fríos</button><button class="filter-chip" data-filter="clasico">De siempre</button></div><button class="saved-toggle" aria-pressed="false"><span>♡</span> Mis favoritos <b id="saved-count">0</b></button></div>
         <div class="recipe-grid" id="recipe-grid" aria-live="polite"></div>
         <p class="empty-state" hidden>No encontramos esa receta todavía. ¿Probamos con otro ingrediente? <span>♡</span></p>
-        <div class="more-row"><span>Hecho para cocinar a tu ritmo</span><span>✳</span><span>Desliza, guarda y disfruta</span></div>
+        <div class="more-row"><span>Un postre siempre encuentra su momento</span><span>✳</span><span>Elaborados con cariño por Linda</span></div>
       </div>
     </section>
-    <section class="note-section wrap" id="sobre"><div class="note-scribble" aria-hidden="true">✿</div><div class="note-copy"><p class="eyebrow">Una nota desde la cocina</p><h2>La receta no tiene<br>que salir perfecta.</h2><p>Con que huela rico, junte a alguien querido o te alegre la tarde, ya salió bien. Este espacio es para probar, compartir y repetir lo que nos hace felices.</p><a href="#recetas" class="text-link">Un poquito de inspiración <span>→</span></a></div><div class="note-image" role="img" aria-label="Una mesa puesta para compartir"></div><span class="note-signoff">Con cariño, M. <span>♡</span></span></section>
+    <section class="note-section wrap" id="sobre"><div class="note-scribble" aria-hidden="true">✿</div><div class="note-copy"><p class="eyebrow">Una nota desde la cocina</p><h2>Siempre hay lugar<br>para algo dulce.</h2><p>Bon Appetit nació para guardar esos postres que reúnen a todos alrededor de la mesa. Recetas queridas, explicadas con calma y hechas para compartir una porción más.</p><a href="#recetas" class="text-link">Busca tu próximo favorito <span>→</span></a></div><div class="note-image" role="img" aria-label="Una mesa llena de postres para compartir"></div><span class="note-signoff">Con cariño, Linda <span>♡</span></span></section>
   </main>
-  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="#inicio"><span class="brand-mark">m<span>·</span></span><span class="brand-name">migas <i>&</i> mora</span></a><p>Recetas para guardar. Momentos para compartir.</p><span>© 2026 · Hecho en casa <b>♡</b></span></div></footer>
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="#inicio"><span class="brand-mark">B<span>·</span></span><span class="brand-name">Bon <i>Appetit</i></span></a><p>Postres para guardar. Momentos para compartir.</p><span>Con cariño, Linda <b>♡</b></span></div></footer>
   <dialog class="recipe-dialog" id="recipe-dialog"><button class="dialog-close" aria-label="Cerrar receta">×</button><div class="dialog-body"></div></dialog>
 </body>
 </html>
