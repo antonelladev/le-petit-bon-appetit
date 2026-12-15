@@ -8,7 +8,7 @@ Un pequeño recetario digital para cocinar algo rico, sin apuro. Migas & Mora re
 
 ## Capturas
 
-> Agrega aquí capturas del sitio cuando lo publiques. Sugerencia: guarda `inicio.png` y `recetas.png` en `screenshots/`.
+La portada sigue una dirección editorial inspirada en la referencia compartida. La captura final se añadirá al abrir el sitio en un navegador, ya que esta sesión no permite capturar páginas locales.
 
 ## Funciones
 
