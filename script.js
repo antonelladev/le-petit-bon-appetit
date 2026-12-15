@@ -2,7 +2,7 @@ const recipes = [
   {
     id: 'chaja', title: 'Postre chajá', tag: 'Favorito de Linda', category: 'fruta', time: 80,
     description: 'Bizcochuelo liviano, crema, duraznos y merengue crocante. Un clásico uruguayo para celebrar.',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Torta_chaj%C3%A1.jpg/960px-Torta_chaj%C3%A1.jpg',
+    image: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgRLKSdqGpSJM7P0GpnkB_L7GJn2-m4ANgLUnKTW-8_UAjjSTVACOzlPc9IUwjb_8Yzc01SwxEjz1DU96mycfz2GKA4GYWW5a0hl935Pj4PuV_dqx_dpHbeXKFMK28rbMdO3tx4zGkQJrrNzsiMZvU0eTERNv2ZyHDDOnZVkHyVBVbwi2KpyYs81jXqeBk/s1195/PostreChaja.png',
     ingredients: ['1 bizcochuelo de vainilla de 20 cm', '400 ml de crema para batir, bien fría', '3 cucharadas de azúcar', '1 lata de duraznos en almíbar', '150 g de merenguitos secos', 'Almíbar de los duraznos, para humedecer'],
     steps: ['Corta el bizcochuelo en tres capas. Escurre los duraznos y reserva el almíbar.', 'Bate la crema con el azúcar hasta que forme picos suaves. Corta los duraznos en láminas.', 'Humedece la primera capa con almíbar. Alterna crema, duraznos y bizcochuelo; cubre todo con crema.', 'Rompe los merenguitos por encima y alrededor. Refrigera al menos 3 horas antes de servir.']
   },
@@ -51,7 +51,7 @@ const recipes = [
   {
     id: 'tres-leches', title: 'Torta tres leches', tag: 'Bien húmeda', category: 'frio', time: 65,
     description: 'Bizcochuelo esponjoso bañado en tres leches y cubierto con crema ligera.',
-    image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=760&q=82',
+    image: 'https://images.unsplash.com/photo-1777389189801-56931d76e2ab?auto=format&fit=crop&w=900&q=82',
     ingredients: ['1 bizcochuelo de vainilla', '200 ml de leche evaporada', '200 ml de leche condensada', '150 ml de crema de leche', '250 ml de crema para batir', 'Canela o frutillas para decorar'],
     steps: ['Pincha el bizcochuelo ya frío por toda la superficie con un tenedor.', 'Mezcla la leche evaporada, condensada y crema. Vierte despacio sobre la torta.', 'Tapa y refrigera por al menos 4 horas para que absorba bien.', 'Bate la crema hasta que forme picos suaves, cubre la torta y termina con canela o fruta.']
   },
@@ -65,14 +65,14 @@ const recipes = [
   {
     id: 'alfajores', title: 'Alfajores de maicena', tag: 'Para la merienda', category: 'clasico', time: 50,
     description: 'Tapitas suaves que se deshacen, dulce de leche y coco en los bordes.',
-    image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=760&q=82',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Alfajores-de-maicena-biscuits-recipe.jpg',
     ingredients: ['200 g de manteca a temperatura ambiente', '150 g de azúcar', '3 yemas', '200 g de almidón de maíz', '100 g de harina', '1 cucharadita de polvo de hornear', 'Dulce de leche repostero y coco rallado'],
     steps: ['Bate la manteca con el azúcar. Agrega las yemas de a una.', 'Incorpora almidón, harina y polvo de hornear tamizados. Une sin amasar.', 'Estira la masa, corta círculos y hornea a 170 °C durante 8–10 minutos, sin dejar que doren.', 'Cuando estén fríos, rellena con dulce de leche y pasa los bordes por coco rallado.']
   },
   {
     id: 'mousse', title: 'Mousse de chocolate', tag: 'Suave y aireada', category: 'chocolate', time: 25,
     description: 'Chocolate intenso en una mousse liviana, lista para descansar en la heladera.',
-    image: 'https://images.unsplash.com/photo-1511715112108-9accb0ba4e9f?auto=format&fit=crop&w=760&q=82',
+    image: 'https://images.unsplash.com/photo-1530640866372-0ac81d94eea7?auto=format&fit=crop&w=900&q=82',
     ingredients: ['200 g de chocolate semiamargo', '3 huevos, separados', '30 g de azúcar', '200 ml de crema para batir', 'Una pizca de sal', 'Rulos de chocolate para servir'],
     steps: ['Derrite el chocolate a baño María y deja que entibie.', 'Bate las yemas con el azúcar e incorpóralas al chocolate.', 'Bate las claras con una pizca de sal hasta que estén firmes. Bate la crema aparte.', 'Integra primero la crema y luego las claras con movimientos envolventes. Refrigera 4 horas.']
   },
@@ -85,7 +85,48 @@ const recipes = [
   }
 ];
 
+
+const savoryRecipes = [
+  {
+    id: 'pascualina', title: 'Pascualina', tag: 'Clásico casero', category: 'verduras', time: 75,
+    description: 'Tarta hojaldrada de acelga y ricota, con huevos enteros en el relleno.',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/5/52/Pascualina_%28Uruguay%29.jpg',
+    ingredients: ['2 tapas de masa para pascualina', '1 atado grande de acelga', '1 cebolla', '250 g de ricota', '4 huevos', '2 cucharadas de queso rallado', 'Sal, pimienta y nuez moscada'],
+    steps: ['Lava la acelga y cocina las hojas unos minutos. Escurre muy bien y pica.', 'Dora la cebolla picada. Mezcla con acelga, ricota, queso y condimentos.', 'Forra una tartera con una tapa, agrega el relleno y forma cuatro huecos. Casca un huevo en cada uno.', 'Cubre con la otra tapa, sella los bordes y hornea a 190 °C durante 40–45 minutos.']
+  },
+  {
+    id: 'torta-fiambre', title: 'Torta de fiambre', tag: 'Para compartir', category: 'horno', time: 55,
+    description: 'Una torta salada suave y rendidora, rellena de jamón y queso.',
+    image: 'https://images.unsplash.com/photo-1490556278693-b666672547a1?auto=format&fit=crop&w=900&q=82',
+    ingredients: ['2 tazas de harina', '2 huevos', '1 taza de leche', '½ taza de aceite', '1 cucharada de polvo de hornear', '200 g de jamón cocido', '200 g de muzzarella', 'Sal y pimienta'],
+    steps: ['Mezcla harina, polvo de hornear y una pizca de sal.', 'Aparte bate huevos, leche y aceite. Incorpora los ingredientes secos hasta tener una masa lisa.', 'Vierte la mitad en una fuente aceitada, distribuye jamón y queso y cubre con el resto.', 'Hornea a 180 °C durante 35–40 minutos, hasta que esté dorada y firme.']
+  },
+  {
+    id: 'ñoquis', title: 'Ñoquis de papa', tag: 'Día 29 o cuando quieras', category: 'pastas', time: 60,
+    description: 'Tiernos ñoquis caseros con una masa simple y salsa de tomate.',
+    image: 'https://images.unsplash.com/photo-1778837224436-82a8f1fa8bb1?auto=format&fit=crop&w=900&q=82',
+    ingredients: ['1 kg de papas', '250–300 g de harina', '1 huevo', 'Sal y nuez moscada', 'Queso rallado para servir', 'Salsa de tomate a gusto'],
+    steps: ['Hierve las papas con cáscara hasta que estén tiernas. Pélalas y haz un puré bien liso.', 'Cuando el puré esté tibio, agrega huevo, sal, nuez moscada y harina de a poco.', 'Forma rollitos sobre la mesa enharinada y corta los ñoquis. Pásalos por un tenedor si quieres.', 'Cocina en agua hirviendo con sal. Retíralos cuando suban y sirve con salsa y queso.']
+  },
+  {
+    id: 'ravioles', title: 'Ravioles de ricota', tag: 'Pasta casera', category: 'pastas', time: 90,
+    description: 'Pasta rellena de ricota y parmesano, perfecta con manteca y salvia.',
+    image: 'https://images.unsplash.com/photo-1778850620699-79ba3ff60bf0?auto=format&fit=crop&w=900&q=82',
+    ingredients: ['400 g de harina', '4 huevos', '250 g de ricota', '50 g de parmesano', 'Ralladura de limón', 'Sal, pimienta y nuez moscada', 'Manteca y salvia para servir'],
+    steps: ['Forma una corona con la harina, coloca los huevos en el centro y amasa hasta lograr una masa lisa. Deja reposar 30 minutos.', 'Mezcla ricota, parmesano, ralladura y condimentos para hacer el relleno.', 'Estira la masa fina. Distribuye cucharaditas de relleno, cubre con otra lámina y sella alrededor de cada porción.', 'Cocina en agua con sal durante 3–4 minutos. Sirve con manteca dorada y salvia.']
+  },
+  {
+    id: 'sorrentinos', title: 'Sorrentinos de jamón y queso', tag: 'Favoritos de la casa', category: 'pastas', time: 80,
+    description: 'Pasta rellena generosa, con jamón, muzzarella y una salsa suave.',
+    image: 'https://images.unsplash.com/photo-1636475735446-bfc801fa6f2c?auto=format&fit=crop&w=900&q=82',
+    ingredients: ['400 g de harina', '4 huevos', '150 g de jamón cocido', '200 g de muzzarella', '2 cucharadas de queso crema', 'Sal y pimienta', 'Salsa de tomate o crema para servir'],
+    steps: ['Amasa la harina con los huevos y una pizca de sal hasta tener una masa lisa. Deja descansar 30 minutos.', 'Pica el jamón y la muzzarella, mezcla con el queso crema y condimenta.', 'Estira la masa, rellena los moldes de sorrentinos y sella bien los bordes.', 'Cocina en abundante agua hirviendo con sal hasta que floten. Sirve con tu salsa favorita.']
+  }
+];
+const allRecipes = [...recipes, ...savoryRecipes];
+
 const grid = document.querySelector('#recipe-grid');
+const savoryGrid = document.querySelector('#savory-grid');
 const search = document.querySelector('#search');
 const chips = [...document.querySelectorAll('.filter-chip')];
 const empty = document.querySelector('.empty-state');
@@ -113,7 +154,7 @@ function render() {
         <span class="card-tag">${recipe.tag}</span>
       </div>
       <div class="card-body">
-        <p class="card-overline">Un postre para recordar</p>
+        <p class="card-overline">Un sabor para recordar</p>
         <div class="card-title-row"><h3>${recipe.title}</h3><span class="card-time">◷ ${recipe.time} min</span></div>
         <p class="card-description">${recipe.description}</p>
         <button class="text-link" data-recipe="${recipe.id}">Ver receta <span>→</span></button>
@@ -123,19 +164,38 @@ function render() {
   savedCount.textContent = saved.size;
 }
 
+function renderSavory() {
+  const visible = savoryRecipes.filter(recipe => !showSaved || saved.has(recipe.id));
+  savoryGrid.innerHTML = visible.map((recipe, index) => `
+    <article class="recipe-card" style="--card-index:${index}">
+      <div class="recipe-visual">
+        <img src="${recipe.image}" alt="${recipe.title}" loading="lazy">
+        <button class="save-button ${saved.has(recipe.id) ? 'saved' : ''}" data-save="${recipe.id}" aria-label="${saved.has(recipe.id) ? 'Quitar de favoritos' : 'Guardar'} ${recipe.title}" aria-pressed="${saved.has(recipe.id)}">${saved.has(recipe.id) ? '♥' : '♡'}</button>
+        <span class="card-tag">${recipe.tag}</span>
+      </div>
+      <div class="card-body">
+        <p class="card-overline">Una receta para compartir</p>
+        <div class="card-title-row"><h3>${recipe.title}</h3><span class="card-time">◷ ${recipe.time} min</span></div>
+        <p class="card-description">${recipe.description}</p>
+        <button class="text-link" data-recipe="${recipe.id}">Ver receta <span>→</span></button>
+      </div>
+    </article>`).join('');
+}
+
 function toggleSave(id) {
   saved.has(id) ? saved.delete(id) : saved.add(id);
   localStorage.setItem('bonappetit-saved', JSON.stringify([...saved]));
   render();
+  renderSavory();
 }
 
 function showRecipe(id) {
-  const recipe = recipes.find(item => item.id === id);
+  const recipe = allRecipes.find(item => item.id === id);
   if (!recipe) return;
   dialog.querySelector('.dialog-body').innerHTML = `
     <div class="dialog-image" style="background-image:url('${recipe.image}')"></div>
     <div class="dialog-copy">
-      <p class="eyebrow">Postre casero · ◷ ${recipe.time} min</p>
+      <p class="eyebrow">Receta casera · ◷ ${recipe.time} min</p>
       <h2>${recipe.title}</h2>
       <p>${recipe.description}</p>
       <h3>Vas a necesitar</h3><ul>${recipe.ingredients.map(item => `<li>${item}</li>`).join('')}</ul>
@@ -145,12 +205,14 @@ function showRecipe(id) {
   document.body.classList.add('dialog-open');
 }
 
-grid.addEventListener('click', event => {
+const handleGridClick = event => {
   const saveButton = event.target.closest('[data-save]');
   if (saveButton) return toggleSave(saveButton.dataset.save);
   const recipeButton = event.target.closest('[data-recipe]');
   if (recipeButton) showRecipe(recipeButton.dataset.recipe);
-});
+};
+grid.addEventListener('click', handleGridClick);
+savoryGrid.addEventListener('click', handleGridClick);
 document.querySelector('.feature-card [data-recipe]').addEventListener('click', event => showRecipe(event.currentTarget.dataset.recipe));
 search.addEventListener('input', render);
 chips.forEach(chip => chip.addEventListener('click', () => {
@@ -163,6 +225,7 @@ savedToggle.addEventListener('click', () => {
   savedToggle.setAttribute('aria-pressed', String(showSaved));
   savedToggle.querySelector('span').textContent = showSaved ? '♥' : '♡';
   render();
+  renderSavory();
 });
 dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
@@ -202,3 +265,4 @@ if ('IntersectionObserver' in window) {
   revealTargets.forEach(element => element.classList.add('is-visible'));
 }
 render();
+renderSavory();

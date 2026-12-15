@@ -1,26 +1,27 @@
-# Bon Appetit 🍰
+# Bon Appetit
 
-Un recetario dulce para cocinar con cariño. Bon Appetit reúne postres caseros y clásicos de sobremesa, con recetas paso a paso preparadas por Linda.
+Un recetario digital para cocinar y compartir. Bon Appetit reúne postres clásicos y platos salados caseros, con instrucciones paso a paso preparadas por Linda.
 
 [![Sitio estático](https://img.shields.io/badge/sitio-est%C3%A1tico-f4c5d1?style=flat-square)](#)
 [![Sin dependencias](https://img.shields.io/badge/dependencias-ninguna-74816f?style=flat-square)](#)
+[![GitHub Pages](https://img.shields.io/badge/publicado-GitHub%20Pages-c88d74?style=flat-square)](https://antonelladev.github.io/le-petit-bon-appetit/)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-c88d74?style=flat-square)](LICENSE)
 
-## Capturas
+## Captura
 
-La portada sigue una dirección editorial rosa claro. La captura final se añadirá al abrir el sitio en un navegador, ya que esta sesión no permite capturar páginas locales.
+Vista previa del sitio: [Bon Appetit en GitHub Pages](https://antonelladev.github.io/le-petit-bon-appetit/).
 
 ## Funciones
 
-- Doce recetas de postres, con tiempo, categoría y descripción.
-- Búsqueda instantánea y filtros por tipo de plato.
-- Panel de detalle con ingredientes e instrucciones.
-- Diseño responsive, animaciones sutiles y soporte para movimiento reducido.
+- Doce recetas dulces y cinco saladas, con ingredientes, preparación y tiempo estimado.
+- Búsqueda instantánea y filtros para explorar los postres.
+- Recetas favoritas guardadas en el navegador.
+- Diseño responsive con paleta rosa claro, animaciones sutiles y soporte para movimiento reducido.
 - No requiere instalación, build ni dependencias externas.
 
-## Uso
+## Uso local
 
-Abre `index.html` en tu navegador. Para servirlo localmente, puedes ejecutar:
+Abre `index.html` en tu navegador. Para servir el sitio localmente, ejecuta:
 
 ```bash
 python3 -m http.server 8000
@@ -30,24 +31,24 @@ Luego visita <http://localhost:8000>.
 
 ## Publicar en GitHub Pages
 
-El proyecto ya está conectado a [`antonelladev/le-petit-bon-appetit`](https://github.com/antonelladev/le-petit-bon-appetit). Para activar Pages:
+El proyecto está conectado a [`antonelladev/le-petit-bon-appetit`](https://github.com/antonelladev/le-petit-bon-appetit) y publicado en <https://antonelladev.github.io/le-petit-bon-appetit/>. GitHub Pages sirve el contenido de la rama `main` desde la raíz del repositorio.
 
-1. Abre **Settings → Pages** en el repositorio.
-2. En **Build and deployment**, elige **Deploy from a branch**, selecciona `main` y `/ (root)`, y guarda.
-3. Si haces cambios locales después, súbelos con:
-   ```bash
-   git add .
-   git commit -m "feat: describe el cambio"
-   git push origin main
-   ```
+Para publicar cambios:
 
-GitHub Pages publicará el sitio en unos minutos en <https://antonelladev.github.io/le-petit-bon-appetit/>.
+```bash
+git add .
+git commit -m "feat: describe el cambio"
+git push origin main
+```
+
+## Créditos de imágenes
+
+- La imagen de portada y la del postre chajá fueron proporcionadas para el proyecto por su autora.
+- Torta tres leches y mousse de chocolate: fotografías de Unsplash ([tres leches](https://unsplash.com/photos/a-slice-of-cake-topped-with-almonds-on-a-plate-maqrnb2wOYE), [mousse](https://unsplash.com/photos/slice-of-chocolate-mousse-on-saucer-VjsypADmzl8)).
+- Alfajores de maicena: Sara McCleary, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alfajores-de-maicena-biscuits-recipe.jpg), CC BY-SA 4.0.
+- Pascualina: Diosverde, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pascualina_(Uruguay).jpg), CC BY-SA 4.0.
+- Torta de fiambre: [James Harris en Unsplash](https://unsplash.com/photos/sliced-pie-on-white-ceramic-plate-vrNs8Y8exAQ). Las demás fotografías gastronómicas de Unsplash se usan bajo la [licencia de Unsplash](https://unsplash.com/license).
 
 ## Licencia
 
 Distribuido bajo la licencia MIT. Consulta [LICENSE](LICENSE).
-
-## Créditos de imágenes
-
-- Pavlova de frutilla: [Léo Roza en Unsplash](https://unsplash.com/photos/a-cake-covered-in-whipped-cream-and-fresh-strawberries-sCEtO9f9iT0).
-- Postre chajá: [Muago en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Torta_chaj%C3%A1.jpg), licencia CC0.
