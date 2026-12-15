@@ -159,7 +159,7 @@ const carouselTrack = document.querySelector('#recipe-carousel');
 const carouselStatus = document.querySelector('#carousel-status');
 const carouselPrev = document.querySelector('#carousel-prev');
 const carouselNext = document.querySelector('#carousel-next');
-const carouselIds = ['pavlova', 'pascualina', 'chocotorta', 'ñoquis', 'alfajores', 'lasagna', 'torta-fiambre', 'chaja', 'empanadas'];
+const carouselIds = ['pascualina', 'chocotorta', 'ñoquis', 'alfajores', 'lasagna', 'torta-fiambre', 'chaja', 'empanadas'];
 let carouselIndex = 0;
 const search = document.querySelector('#search');
 const chips = [...document.querySelectorAll('.filter-chip')];
@@ -254,6 +254,30 @@ function moveCarousel(direction) {
   carouselTrack.scrollTo({ left: targetIndex * distance, behavior: 'smooth' });
 }
 
+function advanceCarousel() {
+  const first = carouselTrack.querySelector('.carousel-card');
+  if (!first) return;
+  const gap = parseFloat(getComputedStyle(carouselTrack).columnGap || '0');
+  const distance = first.getBoundingClientRect().width + gap;
+  const visibleCount = Math.max(1, Math.floor((carouselTrack.clientWidth + gap) / distance));
+  const lastIndex = Math.max(0, carouselTrack.children.length - visibleCount);
+  if (carouselIndex >= lastIndex) {
+    carouselTrack.scrollTo({ left: 0, behavior: 'smooth' });
+    return;
+  }
+  moveCarousel(1);
+}
+
+function startCarouselAutoplay() {
+  window.setInterval(() => {
+    const bounds = document.querySelector('.inspiration-section').getBoundingClientRect();
+    const sectionIsVisible = bounds.bottom > 0 && bounds.top < window.innerHeight;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!sectionIsVisible || reducedMotion || document.hidden || dialog.open || carouselTrack.matches(':hover, :focus-within')) return;
+    advanceCarousel();
+  }, 4500);
+}
+
 function toggleSave(id) {
   saved.has(id) ? saved.delete(id) : saved.add(id);
   localStorage.setItem('bonappetit-saved', JSON.stringify([...saved]));
@@ -346,3 +370,4 @@ if ('IntersectionObserver' in window) {
 render();
 renderSavory();
 renderCarousel();
+startCarouselAutoplay();
