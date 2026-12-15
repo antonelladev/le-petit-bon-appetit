@@ -16,8 +16,13 @@ Vista previa del sitio: [Bon Appetit en GitHub Pages](https://antonelladev.githu
 - Doce recetas dulces y cinco saladas, con ingredientes, preparación y tiempo estimado.
 - Búsqueda instantánea y filtros para explorar los postres.
 - Recetas favoritas guardadas en el navegador.
-- Diseño responsive con paleta rosa claro, animaciones sutiles y soporte para movimiento reducido.
+- Diseño responsive con crema, rosa pastel y acentos salvia, microinteracciones y soporte para movimiento reducido.
+- Identidad Bon Appétit integrada en la navegación, el pie de página y el favicon.
 - No requiere instalación, build ni dependencias externas.
+
+## Identidad visual
+
+Los recursos de marca compartidos en `Documentos/BonAppetit` se optimizaron y se incorporaron en `assets/brand/`: el isotipo acompaña el nombre en la navegación y genera el favicon; el imagotipo completo cierra la página en el pie. El logotipo tipográfico y el isologo quedan como alternativas en la carpeta original; no los dupliqué en las zonas compactas de la interfaz.
 
 ## Uso local
 

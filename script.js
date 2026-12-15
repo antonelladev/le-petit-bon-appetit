@@ -161,6 +161,9 @@ function render() {
       </div>
     </article>`).join('');
   empty.hidden = visible.length > 0;
+  empty.innerHTML = showSaved
+    ? '<span class="empty-flower" aria-hidden="true">♡</span><span>Todavía no guardaste un postre. Toca el corazón de una receta para tenerla a mano.</span>'
+    : '<span class="empty-flower" aria-hidden="true">✿</span><span>No encontramos ese postre. Prueba con otro nombre o ingrediente.</span>';
   savedCount.textContent = saved.size;
 }
 

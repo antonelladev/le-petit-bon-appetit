@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff9f9">
+  <meta name="theme-color" content="#f7f4eb">
   <meta name="description" content="Recetas caseras de Bon Appetit: platos dulces y salados para cocinar y compartir, con cariño por Linda.">
   <title>Bon Appetit — recetas para compartir</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/brand/favicon.png">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
@@ -16,7 +17,7 @@
   <div class="scroll-progress" aria-hidden="true"></div>
   <div class="announcement"><span>Un rincón para cocinar y compartir</span><span class="announcement-sparkle">✳</span></div>
   <header class="site-header">
-    <a class="brand" href="#inicio" aria-label="Bon Appetit, inicio"><span class="brand-mark">B<span>·</span></span><span class="brand-name">Bon <i>Appetit</i></span></a>
+    <a class="brand" href="#inicio" aria-label="Bon Appétit, volver al inicio"><img class="brand-symbol" src="assets/brand/isotipo.webp" alt=""><span class="brand-copy"><span class="brand-name">Bon Appétit</span><span class="brand-tagline">recetas para compartir</span></span></a>
     <nav class="main-nav" aria-label="Navegación principal"><a href="#recetas">Recetas dulces</a><a href="#salado">Recetas saladas</a><a href="#nota">La favorita</a><a href="#sobre">Nuestra cocina</a></nav>
     <a class="header-cta" href="#recetas">Al recetario <span>↗</span></a>
     <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
@@ -45,7 +46,7 @@
     </section>
     <section class="recipe-section" id="recetas">
       <div class="wrap">
-        <div class="section-heading recipe-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> El recetario de Bon Appetit</p><h2>¿Qué se te antoja?</h2></div><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Busca tu antojo…" aria-label="Buscar recetas dulces"><kbd>↵</kbd></label></div>
+        <div class="section-heading recipe-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> El recetario de Bon Appetit</p><h2>¿Qué se te antoja?</h2></div><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Busca tu antojo…" aria-label="Buscar postres"><kbd>↵</kbd></label></div>
         <div class="filter-row"><div class="filters" role="group" aria-label="Filtrar postres"><button class="filter-chip active" data-filter="todas">Todos <span>12</span></button><button class="filter-chip" data-filter="chocolate">Con chocolate</button><button class="filter-chip" data-filter="fruta">Con fruta</button><button class="filter-chip" data-filter="frio">Bien fríos</button><button class="filter-chip" data-filter="clasico">De siempre</button></div><button class="saved-toggle" aria-pressed="false"><span>♡</span> Mis favoritos <b id="saved-count">0</b></button></div>
         <div class="recipe-grid" id="recipe-grid" aria-live="polite"></div>
         <p class="empty-state" hidden>No encontramos esa receta todavía. ¿Probamos con otro ingrediente? <span>♡</span></p>
@@ -60,7 +61,7 @@
     </section>
     <section class="note-section wrap" id="sobre"><div class="note-scribble" aria-hidden="true">✿</div><div class="note-copy"><p class="eyebrow">Una nota desde la cocina</p><h2>Sabores para<br>compartir.</h2><p>Bon Appetit nació para guardar esas recetas que reúnen a todos alrededor de la mesa. Ideas dulces y saladas, explicadas con calma y hechas para disfrutar una porción más.</p><a href="#recetas" class="text-link">Busca tu próximo favorito <span>→</span></a></div><div class="note-image" role="img" aria-label="Una mesa con recetas caseras para compartir"></div><span class="note-signoff">Con cariño, Linda <span>♡</span></span></section>
   </main>
-  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="#inicio"><span class="brand-mark">B<span>·</span></span><span class="brand-name">Bon <i>Appetit</i></span></a><p>Recetas para guardar. Momentos para compartir.</p><span>Con cariño, Linda <b>♡</b></span></div></footer>
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand footer-brand" href="#inicio" aria-label="Bon Appétit, volver al inicio"><img src="assets/brand/imagotipo.webp" alt=""></a><p>Recetas para guardar. Momentos para compartir.</p><span>Con cariño, Linda <b>♡</b></span></div></footer>
   <dialog class="recipe-dialog" id="recipe-dialog"><button class="dialog-close" aria-label="Cerrar receta">×</button><div class="dialog-body"></div></dialog>
 </body>
 </html>
