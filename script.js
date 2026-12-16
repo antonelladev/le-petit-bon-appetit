@@ -159,17 +159,31 @@ const carouselTrack = document.querySelector('#recipe-carousel');
 const carouselStatus = document.querySelector('#carousel-status');
 const carouselPrev = document.querySelector('#carousel-prev');
 const carouselNext = document.querySelector('#carousel-next');
+const carouselToggle = document.querySelector('#carousel-toggle');
+const carouselSection = document.querySelector('.inspiration-section');
 const carouselIds = ['pascualina', 'chocotorta', 'ñoquis', 'alfajores', 'lasagna', 'torta-fiambre', 'chaja', 'empanadas'];
 let carouselIndex = 0;
+const reducedMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+let carouselPaused = reducedMotionPreference.matches;
+let carouselFocused = false;
 const search = document.querySelector('#search');
 const chips = [...document.querySelectorAll('.filter-chip')];
 const empty = document.querySelector('.empty-state');
 const savedCount = document.querySelector('#saved-count');
 const savedToggle = document.querySelector('.saved-toggle');
 const dialog = document.querySelector('#recipe-dialog');
+const surpriseButton = document.querySelector('#surprise-recipe');
+const toast = document.querySelector('#site-toast');
 let activeFilter = 'todas';
 let showSaved = false;
-let saved = new Set(JSON.parse(localStorage.getItem('bonappetit-saved') || '[]'));
+let saved;
+try {
+  saved = new Set(JSON.parse(localStorage.getItem('bonappetit-saved') || '[]'));
+} catch {
+  saved = new Set();
+}
+let lastSurpriseId = '';
+let toastTimer;
 
 function render() {
   const query = search.value.trim().toLocaleLowerCase('es');
@@ -196,7 +210,7 @@ function render() {
     </article>`).join('');
   empty.hidden = visible.length > 0;
   empty.innerHTML = showSaved
-    ? '<span class="empty-flower" aria-hidden="true">♡</span><span>Todavía no guardaste un postre. Toca el corazón de una receta para tenerla a mano.</span>'
+    ? '<span class="empty-flower" aria-hidden="true">♡</span><span>Tus postres favoritos aparecerán aquí. Guarda uno con el corazón para tenerlo a mano.</span>'
     : '<span class="empty-flower" aria-hidden="true">✿</span><span>No encontramos ese postre. Prueba con otro nombre o ingrediente.</span>';
   savedCount.textContent = saved.size;
 }
@@ -243,6 +257,14 @@ function updateCarousel() {
   carouselNext.disabled = carouselIndex >= lastIndex;
 }
 
+function updateCarouselToggle() {
+  const label = carouselPaused ? 'Reanudar carrusel' : 'Pausar carrusel';
+  carouselToggle.setAttribute('aria-label', label);
+  carouselToggle.setAttribute('aria-pressed', String(carouselPaused));
+  carouselToggle.title = label;
+  carouselToggle.textContent = carouselPaused ? '▶' : 'Ⅱ';
+}
+
 function moveCarousel(direction) {
   const first = carouselTrack.querySelector('.carousel-card');
   if (!first) return;
@@ -269,18 +291,46 @@ function advanceCarousel() {
 }
 
 function startCarouselAutoplay() {
+  updateCarouselToggle();
   window.setInterval(() => {
-    const bounds = document.querySelector('.inspiration-section').getBoundingClientRect();
+    const bounds = carouselSection.getBoundingClientRect();
     const sectionIsVisible = bounds.bottom > 0 && bounds.top < window.innerHeight;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!sectionIsVisible || reducedMotion || document.hidden || dialog.open || carouselTrack.matches(':hover, :focus-within')) return;
+    if (carouselPaused || carouselFocused || !sectionIsVisible || document.hidden || dialog.open) return;
     advanceCarousel();
-  }, 4500);
+  }, 6000);
+}
+
+function showToast(message) {
+  window.clearTimeout(toastTimer);
+  toast.textContent = message;
+  toast.classList.add('is-visible');
+  toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2600);
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const input = document.createElement('textarea');
+  input.value = text;
+  input.setAttribute('readonly', '');
+  input.style.position = 'fixed';
+  input.style.opacity = '0';
+  document.body.append(input);
+  input.select();
+  const copied = document.execCommand('copy');
+  input.remove();
+  if (!copied) throw new Error('No se pudo copiar el contenido.');
 }
 
 function toggleSave(id) {
   saved.has(id) ? saved.delete(id) : saved.add(id);
-  localStorage.setItem('bonappetit-saved', JSON.stringify([...saved]));
+  try {
+    localStorage.setItem('bonappetit-saved', JSON.stringify([...saved]));
+  } catch {
+    showToast('Los favoritos no se guardarán al cerrar la página.');
+  }
   render();
   renderSavory();
 }
@@ -294,11 +344,47 @@ function showRecipe(id) {
       <p class="eyebrow">Receta casera · ◷ ${recipe.time} min</p>
       <h2>${recipe.title}</h2>
       <p>${recipe.description}</p>
-      <h3>Vas a necesitar</h3><ul>${recipe.ingredients.map(item => `<li>${item}</li>`).join('')}</ul>
-      <h3>Manos a la obra</h3><ol>${recipe.steps.map(item => `<li>${item}</li>`).join('')}</ol>
+      <div class="recipe-tools"><button type="button" class="recipe-tool" data-copy-ingredients="${recipe.id}">Copiar ingredientes</button><button type="button" class="recipe-tool" data-share-recipe="${recipe.id}">Compartir receta</button></div>
+      <h3>Vas a necesitar</h3><ul class="ingredient-checklist">${recipe.ingredients.map(item => `<li><label class="check-row"><input type="checkbox" class="ingredient-check"><span>${item}</span></label></li>`).join('')}</ul>
+      <h3 class="steps-heading">Manos a la obra <span class="step-progress" role="status" aria-live="polite">0 de ${recipe.steps.length} pasos listos</span></h3>
+      <ol class="steps-checklist">${recipe.steps.map(item => `<li><label class="check-row"><input type="checkbox" class="step-check"><span>${item}</span></label></li>`).join('')}</ol>
     </div>`;
   dialog.showModal();
   document.body.classList.add('dialog-open');
+}
+
+async function handleRecipeToolClick(event) {
+  const copyButton = event.target.closest('[data-copy-ingredients]');
+  const shareButton = event.target.closest('[data-share-recipe]');
+  const id = copyButton?.dataset.copyIngredients || shareButton?.dataset.shareRecipe;
+  if (!id) return;
+  const recipe = allRecipes.find(item => item.id === id);
+  if (!recipe) return;
+  if (copyButton) {
+    try {
+      await copyText(`${recipe.title}\n\nIngredientes:\n${recipe.ingredients.map(item => `• ${item}`).join('\n')}`);
+      showToast('Ingredientes copiados');
+    } catch {
+      showToast('No se pudieron copiar. Prueba de nuevo.');
+    }
+    return;
+  }
+  const recipeUrl = new URL(window.location.pathname, window.location.origin);
+  recipeUrl.searchParams.set('receta', recipe.id);
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: recipe.title, text: `Mira esta receta de Bon Appétit: ${recipe.title}`, url: recipeUrl.href });
+    } catch (error) {
+      if (error.name !== 'AbortError') showToast('No se pudo compartir la receta.');
+    }
+    return;
+  }
+  try {
+    await copyText(recipeUrl.href);
+    showToast('Enlace de la receta copiado');
+  } catch {
+    showToast('No se pudo copiar el enlace.');
+  }
 }
 
 const handleGridClick = event => {
@@ -315,14 +401,51 @@ carouselTrack.addEventListener('click', event => {
 });
 carouselPrev.addEventListener('click', () => moveCarousel(-1));
 carouselNext.addEventListener('click', () => moveCarousel(1));
+carouselToggle.addEventListener('click', () => {
+  carouselPaused = !carouselPaused;
+  if (!carouselPaused) carouselFocused = false;
+  updateCarouselToggle();
+});
+carouselSection.addEventListener('focusin', event => {
+  if (event.target === carouselToggle) return;
+  carouselFocused = true;
+  if (!carouselPaused) {
+    carouselPaused = true;
+    updateCarouselToggle();
+  }
+});
+carouselSection.addEventListener('focusout', event => {
+  if (!carouselSection.contains(event.relatedTarget)) carouselFocused = false;
+});
+reducedMotionPreference.addEventListener('change', event => {
+  if (!event.matches) return;
+  carouselPaused = true;
+  updateCarouselToggle();
+});
+carouselTrack.addEventListener('keydown', event => {
+  if (event.target !== carouselTrack) return;
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  moveCarousel(event.key === 'ArrowLeft' ? -1 : 1);
+});
 carouselTrack.addEventListener('scroll', updateCarousel, { passive: true });
 window.addEventListener('resize', updateCarousel);
 search.addEventListener('input', render);
 chips.forEach(chip => chip.addEventListener('click', () => {
   activeFilter = chip.dataset.filter;
-  chips.forEach(item => item.classList.toggle('active', item === chip));
+  chips.forEach(item => {
+    const isActive = item === chip;
+    item.classList.toggle('active', isActive);
+    item.setAttribute('aria-pressed', String(isActive));
+  });
   render();
 }));
+surpriseButton.addEventListener('click', () => {
+  const options = allRecipes.filter(recipe => recipe.id !== lastSurpriseId);
+  const recipe = options[Math.floor(Math.random() * options.length)];
+  lastSurpriseId = recipe.id;
+  showRecipe(recipe.id);
+});
 savedToggle.addEventListener('click', () => {
   showSaved = !showSaved;
   savedToggle.setAttribute('aria-pressed', String(showSaved));
@@ -332,7 +455,20 @@ savedToggle.addEventListener('click', () => {
 });
 dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-dialog.addEventListener('close', () => document.body.classList.remove('dialog-open'));
+dialog.addEventListener('close', () => {
+  document.body.classList.remove('dialog-open');
+  const url = new URL(window.location.href);
+  if (!url.searchParams.has('receta')) return;
+  url.searchParams.delete('receta');
+  window.history.replaceState(null, '', url);
+});
+dialog.querySelector('.dialog-body').addEventListener('click', handleRecipeToolClick);
+dialog.querySelector('.dialog-body').addEventListener('change', event => {
+  if (!event.target.matches('.step-check')) return;
+  const checks = [...dialog.querySelectorAll('.step-check')];
+  const completed = checks.filter(check => check.checked).length;
+  dialog.querySelector('.step-progress').textContent = `${completed} de ${checks.length} pasos listos`;
+});
 
 const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.main-nav');
@@ -371,3 +507,5 @@ render();
 renderSavory();
 renderCarousel();
 startCarouselAutoplay();
+const requestedRecipe = new URLSearchParams(window.location.search).get('receta');
+if (requestedRecipe) showRecipe(requestedRecipe);

@@ -14,15 +14,16 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#inicio">Saltar al contenido</a>
   <div class="scroll-progress" aria-hidden="true"></div>
   <div class="announcement"><span>Un rincón para cocinar y compartir</span><span class="announcement-sparkle">✳</span></div>
   <header class="site-header">
     <a class="brand" href="#inicio" aria-label="Bon Appétit, volver al inicio"><img class="brand-symbol" src="assets/brand/isotipo.webp" alt=""><span class="brand-copy"><span class="brand-name">Bon Appétit</span><span class="brand-tagline">recetas para compartir</span></span></a>
-    <nav class="main-nav" aria-label="Navegación principal"><a href="#inspiracion">Inspiración</a><a href="#recetas">Recetas dulces</a><a href="#salado">Recetas saladas</a><a href="#sobre">Nuestra cocina</a></nav>
+    <nav class="main-nav" id="main-nav" aria-label="Navegación principal"><a href="#inspiracion">Inspiración</a><a href="#recetas">Recetas dulces</a><a href="#salado">Recetas saladas</a><a href="#sobre">Nuestra cocina</a></nav>
     <a class="header-cta" href="#recetas">Al recetario <span>↗</span></a>
-    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
   </header>
-  <main id="inicio">
+  <main id="inicio" tabindex="-1">
     <section class="hero wrap">
       <div class="hero-copy">
         <p class="hero-script">Un momento para compartir</p>
@@ -30,6 +31,7 @@
         <span class="hero-rule" aria-hidden="true"></span>
         <p class="hero-description">Recetas que saben a sobremesa larga, a cocina de familia y a esos sabores que siempre alegran el día. Ideas dulces y saladas para preparar, compartir y volver a disfrutar.</p>
         <a class="button button-dark" href="#recetas">Explora las recetas <span>↘</span></a>
+        <a class="hero-secondary" href="#salado">¿Hoy toca salado? <span>Ver clásicos →</span></a>
       </div>
       <div class="hero-art" aria-label="Postre chajá con crema, duraznos y merengue" role="img">
         <div class="hero-photo"></div><div class="hero-sticker"><span>hecho<br>con amor</span><b>✳</b></div><div class="hero-caption"><span>Una receta para compartir</span><span>♡</span></div>
@@ -40,7 +42,7 @@
       <div class="wrap">
         <div class="section-heading inspiration-heading">
           <div><p class="eyebrow"><span class="eyebrow-line"></span> Un poco de inspiración</p><h2 id="inspiration-title">De nuestra cocina</h2></div>
-          <div class="carousel-tools"><span id="carousel-status" aria-live="polite">01 / 08</span><button class="carousel-arrow" id="carousel-prev" aria-label="Ver recetas anteriores" disabled>←</button><button class="carousel-arrow" id="carousel-next" aria-label="Ver más recetas">→</button></div>
+          <div class="carousel-tools"><span id="carousel-status" aria-live="off">01 / 08</span><button class="carousel-arrow" id="carousel-prev" aria-label="Ver recetas anteriores" disabled>←</button><button class="carousel-arrow" id="carousel-next" aria-label="Ver más recetas">→</button><button class="carousel-toggle" id="carousel-toggle" type="button" aria-label="Pausar carrusel" aria-pressed="false">Ⅱ</button></div>
         </div>
         <div class="carousel-track" id="recipe-carousel" role="region" aria-label="Selección de recetas" tabindex="0"></div>
         <div class="inspiration-foot"><span>Una receta rica siempre trae otra historia.</span><a href="#recetas" class="text-link">Explorar todo el recetario <span>→</span></a></div>
@@ -49,7 +51,7 @@
     <section class="recipe-section" id="recetas">
       <div class="wrap">
         <div class="section-heading recipe-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> El recetario de Bon Appetit</p><h2>¿Qué se te antoja?</h2></div><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Busca tu antojo…" aria-label="Buscar postres"><kbd>↵</kbd></label></div>
-        <div class="filter-row"><div class="filters" role="group" aria-label="Filtrar postres"><button class="filter-chip active" data-filter="todas">Todos <span>12</span></button><button class="filter-chip" data-filter="chocolate">Con chocolate</button><button class="filter-chip" data-filter="fruta">Con fruta</button><button class="filter-chip" data-filter="frio">Bien fríos</button><button class="filter-chip" data-filter="clasico">De siempre</button></div><button class="saved-toggle" aria-pressed="false"><span>♡</span> Mis favoritos <b id="saved-count">0</b></button></div>
+        <div class="filter-row"><div class="filters" role="group" aria-label="Filtrar postres"><button class="filter-chip active" data-filter="todas" aria-pressed="true">Todos <span>12</span></button><button class="filter-chip" data-filter="chocolate" aria-pressed="false">Con chocolate</button><button class="filter-chip" data-filter="fruta" aria-pressed="false">Con fruta</button><button class="filter-chip" data-filter="frio" aria-pressed="false">Bien fríos</button><button class="filter-chip" data-filter="clasico" aria-pressed="false">De siempre</button></div><div class="recipe-actions"><button class="surprise-button" id="surprise-recipe" type="button"><span aria-hidden="true">✦</span> Sorpréndeme</button><button class="saved-toggle" aria-pressed="false"><span>♡</span> Mis favoritos <b id="saved-count">0</b></button></div></div>
         <div class="recipe-grid" id="recipe-grid" aria-live="polite"></div>
         <p class="empty-state" hidden>No encontramos esa receta todavía. ¿Probamos con otro ingrediente? <span>♡</span></p>
         <div class="more-row"><span>Un postre siempre encuentra su momento</span><span>✳</span><span>Elaborados con cariño por Linda</span></div>
@@ -65,5 +67,6 @@
   </main>
   <footer class="site-footer"><div class="wrap footer-inner"><a class="brand footer-compact-brand" href="#inicio" aria-label="Bon Appétit, volver al inicio"><img class="brand-symbol" src="assets/brand/isotipo.webp" alt=""><span class="brand-copy"><span class="brand-name">Bon Appétit</span><span class="brand-tagline">recetas para compartir</span></span></a><p>Recetas para guardar. Momentos para compartir.</p><span>Con cariño, Linda <b>♡</b></span></div></footer>
   <dialog class="recipe-dialog" id="recipe-dialog"><button class="dialog-close" aria-label="Cerrar receta">×</button><div class="dialog-body"></div></dialog>
+  <div class="site-toast" id="site-toast" role="status" aria-live="polite"></div>
 </body>
 </html>

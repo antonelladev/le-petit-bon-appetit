@@ -233,3 +233,96 @@ body{background:var(--paper);color:var(--ink)}
   .carousel-image img{transition:none}
   .carousel-arrow{transition:none}
 }
+
+/* Product polish: clearer navigation, legible controls and useful cooking tools */
+.skip-link{position:fixed;z-index:100;top:10px;left:10px;min-height:44px;display:flex;align-items:center;padding:10px 16px;border-radius:8px;background:#fffdf7;color:#3f533a;box-shadow:0 4px 16px #38281f2b;transform:translateY(-160%);transition:transform .2s}
+.skip-link:focus{transform:translateY(0)}
+.site-header{position:sticky;top:0;z-index:15}
+.brand{min-height:44px}
+.main-nav a{min-height:44px;display:inline-flex;align-items:center}
+.header-cta{min-height:44px;display:inline-flex;align-items:center}
+.menu-toggle{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+.hero-secondary{min-height:44px;display:inline-flex;align-items:center;gap:7px;margin-top:15px;padding:8px 4px;color:#5c7055;font-size:13px}
+.hero-secondary span{color:#8f6262;transition:transform .2s}
+.hero-secondary:hover span{transform:translateX(4px)}
+#inspiracion,#recetas,#salado,#sobre{scroll-margin-top:100px}
+.carousel-tools{gap:7px}
+.carousel-tools>span{min-width:48px;font-size:11px}
+.carousel-arrow,.carousel-toggle{width:44px;height:44px;flex:0 0 44px}
+.carousel-toggle{border:1px solid #b8c6ae;border-radius:50%;background:#fbf8ef;color:#52694d;cursor:pointer;font-size:14px;transition:background .22s,color .22s,transform .22s,border-color .22s}
+.carousel-toggle:hover{background:#e7eee0;border-color:#87997d;transform:scale(1.04)}
+.carousel-toggle:active{transform:scale(.94)}
+.carousel-meta{font-size:12px}
+.carousel-copy>p:not(.carousel-meta){font-size:13px;line-height:1.65;min-height:43px}
+.carousel-copy .text-link,.text-link{min-height:44px;display:inline-flex;align-items:center}
+.card-overline{font-size:11px}
+.card-time{font-size:12px}
+.carousel-label,.card-tag{font-size:10px}
+.carousel-copy .text-link,.card-body .text-link{font-size:13px}
+.dialog-copy .eyebrow{font-size:11px}
+.card-description{font-size:13px;line-height:1.65}
+.filter-row{gap:14px}
+.filters{gap:7px}
+.filter-chip{min-height:44px;padding-inline:14px;font-size:12px}
+.recipe-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.saved-toggle{min-height:44px;padding:8px 12px;font-size:12px}
+.surprise-button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 13px;border:1px solid #cbd2c1;border-radius:999px;background:#edf1e7;color:#40583b;font-size:12px;cursor:pointer;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.surprise-button:hover{transform:translateY(-2px);background:#e1ead9;border-color:#9caa90;box-shadow:0 5px 12px #566d4a20}
+.surprise-button:active{transform:scale(.97)}
+.surprise-button>span{color:#98636a;font-size:15px}
+.save-button{width:44px;height:44px;font-size:19px}
+.dialog-close{width:44px;height:44px}
+.recipe-dialog{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.dialog-copy>p{font-size:14px;line-height:1.7}
+.dialog-copy ul,.dialog-copy ol{font-size:14px;line-height:1.75}
+.dialog-copy h3{font-size:21px}
+.recipe-tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+.recipe-tool{min-height:44px;padding:9px 14px;border:1px solid #c6d0bd;border-radius:999px;background:#f0f3e9;color:#41583d;font-size:12px;cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
+.recipe-tool:hover{background:#e3eadb;border-color:#9eac91;transform:translateY(-1px)}
+.check-row{display:flex;align-items:flex-start;gap:10px;padding:7px 8px;border-radius:8px;cursor:pointer;transition:background .18s}
+.check-row:hover{background:#f2eee3}
+.check-row input{flex:0 0 18px;width:18px;height:18px;margin:2px 0 0;accent-color:#657b5d}
+.check-row span{line-height:1.65}
+.check-row input:checked+span{color:#77776d;text-decoration:line-through;text-decoration-color:#9ba58e}
+.ingredient-checklist,.steps-checklist{list-style:none;padding-left:0!important}
+.ingredient-checklist li,.steps-checklist li{padding:0!important;margin:3px 0}
+.steps-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.step-progress{font:11px var(--sans);letter-spacing:0;color:#5f7458;white-space:nowrap}
+.site-toast{position:fixed;z-index:50;left:50%;bottom:max(22px,env(safe-area-inset-bottom));max-width:calc(100% - 32px);padding:12px 18px;border:1px solid #d8dfcf;border-radius:999px;background:#40583b;color:#fff;font-size:13px;box-shadow:0 8px 26px #38281f2b;opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:opacity .2s,transform .2s}
+.site-toast.is-visible{opacity:1;transform:translate(-50%,0)}
+.footer-inner>p,.footer-inner>span{font-size:11px}
+.brand-tagline{font-size:10px}
+@media(max-width:850px){
+  .filter-row{align-items:flex-start;flex-direction:column}
+  .recipe-actions{width:100%;justify-content:flex-end}
+  .filter-chip{padding-inline:13px}
+}
+@media(max-width:600px){
+  .main-nav a{min-height:44px}
+  .hero-secondary{margin-top:10px;font-size:12px}
+  .inspiration-heading{gap:10px}
+  .carousel-tools{gap:4px}
+  .carousel-tools>span{min-width:42px;font-size:10px}
+  .carousel-arrow,.carousel-toggle{width:44px;height:44px;flex-basis:44px}
+  .filter-row{gap:10px}
+  .filters{width:100%;gap:6px;padding:2px 2px 6px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#bdc8b2 transparent}
+  .filter-chip{flex:0 0 auto;min-height:44px;padding-inline:12px;font-size:12px}
+  .recipe-actions{justify-content:space-between}
+  .surprise-button,.saved-toggle{font-size:11px;padding-inline:12px}
+  .save-button{width:44px;height:44px}
+  .card-description{font-size:13px;color:#554f47}
+  .card-time{font-size:12px}
+  .dialog-body{grid-template-columns:1fr}
+  .dialog-image{min-height:180px;height:180px}
+  .dialog-copy{padding:24px 20px 28px}
+  .dialog-copy h2{font-size:28px}
+  .dialog-copy>p,.dialog-copy ul,.dialog-copy ol{font-size:14px}
+  .recipe-tools{gap:7px}
+  .recipe-tool{font-size:11px;padding-inline:12px}
+  .step-progress{font-size:10px}
+  .footer-inner{flex-wrap:wrap;gap:12px;padding-block:20px}
+  .footer-inner>p,.footer-inner>span{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}

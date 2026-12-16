@@ -16,7 +16,8 @@ Vista previa del sitio: [Bon Appetit en GitHub Pages](https://antonelladev.githu
 - Doce recetas dulces y nueve saladas, con ingredientes, preparación y tiempo estimado.
 - Búsqueda instantánea y filtros para explorar los postres.
 - Recetas favoritas guardadas en el navegador.
-- Carrusel automático de inspiración con recetas destacadas; se pausa al pasar el cursor o enfocarlo.
+- Carrusel automático con control visible de pausa, navegación por teclado y respeto por movimiento reducido.
+- Descubrimiento al azar, listas de ingredientes marcables, progreso de preparación y opciones para copiar o compartir cada receta.
 - Diseño responsive con crema, rosa pastel y acentos salvia, microinteracciones y soporte para movimiento reducido.
 - Identidad Bon Appétit integrada en la navegación, el pie de página y el favicon.
 - No requiere instalación, build ni dependencias externas.
