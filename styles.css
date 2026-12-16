@@ -416,3 +416,32 @@ body{background:var(--paper);color:var(--ink)}
   .steps-heading{display:block!important}
   .servings-note{color:#555!important}
 }
+
+/* Editorial hero refresh */
+.announcement{z-index:5}
+.announcement::after{z-index:1;bottom:-17px;height:18px;background:radial-gradient(circle at 16px 0,transparent 15px,#ecd1cd 15.7px) 0 0/32px 18px repeat-x}
+.hero{width:100%;max-width:none;min-height:640px;display:grid;grid-template-columns:minmax(350px,.88fr) minmax(460px,1.12fr);gap:clamp(32px,6vw,88px);align-items:center;text-align:left;padding:72px max(6vw,calc((100vw - 1240px)/2)) 88px;background:radial-gradient(ellipse at 82% 47%,#f3e6dc 0,transparent 44%),linear-gradient(115deg,#fbf8f3 0%,#fbf8f3 48%,#f7efeb 100%);overflow:hidden}
+.hero-copy{width:100%;padding:0;align-items:flex-start;text-align:left}
+.hero-script{font-size:clamp(36px,4vw,54px);margin:0 0 8px;color:#997759}
+.hero-kicker{display:flex;align-items:center;gap:8px;margin:7px 0 18px;color:#6b7d61;font-size:11px;font-weight:600;letter-spacing:.15em}
+.hero-kicker span{color:#c7838d;font-size:15px}
+.hero h1{max-width:620px;color:#63463c;font-size:clamp(50px,6vw,82px);line-height:.99;letter-spacing:-.04em;text-transform:none}
+.hero h1 em{color:#bd7885;font-style:italic}
+.hero-rule{width:96px;height:3px;margin:20px 0 22px;background:#dfa6ae}
+.hero-description{max-width:470px;margin:0 0 25px;color:#75685d;font:17px/1.75 var(--sans)}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.hero-actions .button{min-height:50px;align-items:center;border-radius:999px;padding:15px 21px;font-size:12px;box-shadow:0 10px 25px #684c4221}
+.hero-plan-link{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:8px 5px;color:#52684b;font-size:13px;font-weight:600}
+.hero-plan-link span{color:#bd7885;transition:transform .2s}
+.hero-plan-link:hover span{transform:translateX(4px)}
+.hero-secondary{margin-top:13px;font-size:13px}
+.hero-proof{display:flex;align-items:center;flex-wrap:wrap;gap:11px;margin-top:32px;color:#716c61;font-size:11px;letter-spacing:.02em}
+.hero-proof b{color:#654a40;font-size:14px}
+.hero-proof i{width:4px;height:4px;border-radius:50%;background:#c7838d}
+.hero-art{width:100%;height:510px;margin:0;isolation:isolate}
+.hero-photo{inset:0 19px 16px 0;border-radius:48% 48% 12px 12px;background-position:center;background-image:linear-gradient(180deg,#39251a00 55%,#39251a35 100%),url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgRLKSdqGpSJM7P0GpnkB_L7GJn2-m4ANgLUnKTW-8_UAjjSTVACOzlPc9IUwjb_8Yzc01SwxEjz1DU96mycfz2GKA4GYWW5a0hl935Pj4PuV_dqx_dpHbeXKFMK28rbMdO3tx4zGkQJrrNzsiMZvU0eTERNv2ZyHDDOnZVkHyVBVbwi2KpyYs81jXqeBk/s1195/PostreChaja.png')}
+.hero-art:after{inset:12px 0 0 15px;border:1px solid #dcbfc0;border-radius:48% 48% 12px 12px}
+.hero-sticker{right:0;top:38px;width:100px;height:100px;background:#e8cfca;box-shadow:0 8px 22px #654a401a}
+.hero-caption{bottom:0;left:18px;right:32px;color:#fff;text-shadow:0 1px 8px #33282080;font-size:10px}
+@media(max-width:850px){.hero{min-height:0;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;padding:66px 5vw 78px}.hero-art{height:400px}.hero h1{font-size:clamp(44px,6.5vw,66px)}.hero-description{font-size:15px}.hero-proof{gap:8px;font-size:10px}}
+@media(max-width:600px){.announcement{height:31px}.announcement::after{bottom:-13px;height:14px;background:radial-gradient(circle at 12px 0,transparent 11px,#ecd1cd 11.7px) 0 0/24px 14px repeat-x}.hero{width:100%;display:flex;flex-direction:column;gap:25px;min-height:0;padding:48px 20px 50px;text-align:left}.hero-copy{align-items:flex-start;text-align:left}.hero-script{font-size:36px}.hero-kicker{font-size:9px;letter-spacing:.1em}.hero h1{font-size:clamp(43px,12vw,58px);line-height:1.02}.hero-description{font-size:14px;line-height:1.7}.hero-actions{align-items:flex-start;flex-direction:column;gap:7px}.hero-actions .button{font-size:11px}.hero-plan-link{min-height:42px}.hero-secondary{margin-top:9px}.hero-proof{gap:8px;margin-top:20px;font-size:9px}.hero-art{width:100%;height:300px;margin:0}.hero-photo{inset:0 13px 12px 0}.hero-art:after{inset:9px 0 0 10px}.hero-sticker{width:78px;height:78px;right:-2px;top:18px;font-size:10px}.hero-caption{left:12px;right:24px;font-size:8px}.hero-bottom{display:none}}
