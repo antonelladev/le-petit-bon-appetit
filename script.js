@@ -164,6 +164,8 @@ const carouselSection = document.querySelector('.inspiration-section');
 const carouselIds = ['pascualina', 'chocotorta', 'ñoquis', 'alfajores', 'lasagna', 'torta-fiambre', 'chaja', 'empanadas'];
 let carouselIndex = 0;
 const reducedMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const heroVideo = document.querySelector('#hero-video');
+const heroMotionToggle = document.querySelector('#hero-motion-toggle');
 let carouselPaused = reducedMotionPreference.matches;
 let carouselFocused = false;
 const search = document.querySelector('#search');
@@ -357,6 +359,28 @@ function startCarouselAutoplay() {
     if (carouselPaused || carouselFocused || !sectionIsVisible || document.hidden || dialog.open) return;
     advanceCarousel();
   }, 6000);
+}
+
+function syncHeroVideoControl(isPlaying) {
+  heroVideo.classList.toggle('is-playing', isPlaying);
+  heroMotionToggle.setAttribute('aria-label', `${isPlaying ? 'Pausar' : 'Reproducir'} video de portada`);
+  heroMotionToggle.setAttribute('aria-pressed', String(!isPlaying));
+  heroMotionToggle.querySelector('span').textContent = isPlaying ? 'Ⅱ' : '▶';
+}
+
+async function startHeroVideo() {
+  const saveData = navigator.connection?.saveData === true;
+  if (reducedMotionPreference.matches || saveData) {
+    heroVideo.pause();
+    syncHeroVideoControl(false);
+    return;
+  }
+  try {
+    await heroVideo.play();
+    syncHeroVideoControl(true);
+  } catch {
+    syncHeroVideoControl(false);
+  }
 }
 
 function showToast(message) {
@@ -691,5 +715,15 @@ renderSavory();
 renderCarousel();
 renderWeeklyPlan();
 startCarouselAutoplay();
+heroVideo.addEventListener('play', () => syncHeroVideoControl(true));
+heroVideo.addEventListener('pause', () => syncHeroVideoControl(false));
+heroMotionToggle.addEventListener('click', () => {
+  if (heroVideo.paused) startHeroVideo();
+  else heroVideo.pause();
+});
+reducedMotionPreference.addEventListener('change', event => {
+  if (event.matches) heroVideo.pause();
+});
+startHeroVideo();
 const requestedRecipe = new URLSearchParams(window.location.search).get('receta');
 if (requestedRecipe) showRecipe(requestedRecipe);
