@@ -18,6 +18,8 @@ Vista previa del sitio: [Bon Appetit en GitHub Pages](https://antonelladev.githu
 - Recetas favoritas guardadas en el navegador.
 - Carrusel automático con control visible de pausa, navegación por teclado y respeto por movimiento reducido.
 - Descubrimiento al azar, listas de ingredientes marcables, progreso de preparación y opciones para copiar o compartir cada receta.
+- Búsqueda para todo el recetario, filtros de categoría combinables y límite de tiempo de preparación.
+- Ajuste de ingredientes según porciones, vista de impresión y planificador semanal persistente por día.
 - Diseño responsive con crema, rosa pastel y acentos salvia, microinteracciones y soporte para movimiento reducido.
 - Identidad Bon Appétit integrada en la navegación, el pie de página y el favicon.
 - No requiere instalación, build ni dependencias externas.

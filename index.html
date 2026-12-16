@@ -19,7 +19,7 @@
   <div class="announcement"><span>Un rincón para cocinar y compartir</span><span class="announcement-sparkle">✳</span></div>
   <header class="site-header">
     <a class="brand" href="#inicio" aria-label="Bon Appétit, volver al inicio"><img class="brand-symbol" src="assets/brand/isotipo.webp" alt=""><span class="brand-copy"><span class="brand-name">Bon Appétit</span><span class="brand-tagline">recetas para compartir</span></span></a>
-    <nav class="main-nav" id="main-nav" aria-label="Navegación principal"><a href="#inspiracion">Inspiración</a><a href="#recetas">Recetas dulces</a><a href="#salado">Recetas saladas</a><a href="#sobre">Nuestra cocina</a></nav>
+    <nav class="main-nav" id="main-nav" aria-label="Navegación principal"><a href="#inspiracion">Inspiración</a><a href="#recetas">Recetas dulces</a><a href="#salado">Recetas saladas</a><a href="#plan-semanal">Menú semanal</a><a href="#sobre">Nuestra cocina</a></nav>
     <a class="header-cta" href="#recetas">Al recetario <span>↗</span></a>
     <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
   </header>
@@ -50,8 +50,9 @@
     </section>
     <section class="recipe-section" id="recetas">
       <div class="wrap">
-        <div class="section-heading recipe-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> El recetario de Bon Appetit</p><h2>¿Qué se te antoja?</h2></div><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Busca tu antojo…" aria-label="Buscar postres"><kbd>↵</kbd></label></div>
-        <div class="filter-row"><div class="filters" role="group" aria-label="Filtrar postres"><button class="filter-chip active" data-filter="todas" aria-pressed="true">Todos <span>12</span></button><button class="filter-chip" data-filter="chocolate" aria-pressed="false">Con chocolate</button><button class="filter-chip" data-filter="fruta" aria-pressed="false">Con fruta</button><button class="filter-chip" data-filter="frio" aria-pressed="false">Bien fríos</button><button class="filter-chip" data-filter="clasico" aria-pressed="false">De siempre</button></div><div class="recipe-actions"><button class="surprise-button" id="surprise-recipe" type="button"><span aria-hidden="true">✦</span> Sorpréndeme</button><button class="saved-toggle" aria-pressed="false"><span>♡</span> Mis favoritos <b id="saved-count">0</b></button></div></div>
+        <div class="section-heading recipe-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> El recetario de Bon Appetit</p><h2>¿Qué se te antoja?</h2></div><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Busca por receta o ingrediente…" aria-label="Buscar recetas dulces y saladas"><kbd>↵</kbd></label></div>
+        <div class="filter-row"><div class="filters" role="group" aria-label="Combinar filtros de recetas"><button class="filter-chip active" data-filter="todas" aria-pressed="true">Todas</button><button class="filter-chip" data-filter="chocolate" aria-pressed="false">Chocolate</button><button class="filter-chip" data-filter="fruta" aria-pressed="false">Fruta</button><button class="filter-chip" data-filter="frio" aria-pressed="false">Frías</button><button class="filter-chip" data-filter="clasico" aria-pressed="false">Clásicas</button><button class="filter-chip" data-filter="verduras" aria-pressed="false">Verduras</button><button class="filter-chip" data-filter="pastas" aria-pressed="false">Pastas</button><button class="filter-chip" data-filter="horno" aria-pressed="false">Al horno</button></div><div class="recipe-actions"><label class="time-filter">Hasta <select id="max-time" aria-label="Tiempo máximo de preparación"><option value="0">Cualquier tiempo</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option><option value="90">90 min</option></select></label><button class="filter-reset" id="clear-filters" type="button">Limpiar</button><button class="surprise-button" id="surprise-recipe" type="button"><span aria-hidden="true">✦</span> Sorpréndeme</button><button class="saved-toggle" aria-pressed="false"><span>♡</span> Mis favoritos <b id="saved-count">0</b></button></div></div>
+        <p class="results-count" id="results-count" role="status" aria-live="polite"></p>
         <div class="recipe-grid" id="recipe-grid" aria-live="polite"></div>
         <p class="empty-state" hidden>No encontramos esa receta todavía. ¿Probamos con otro ingrediente? <span>♡</span></p>
         <div class="more-row"><span>Un postre siempre encuentra su momento</span><span>✳</span><span>Elaborados con cariño por Linda</span></div>
@@ -62,6 +63,10 @@
         <div class="section-heading recipe-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> También hay lugar para lo salado</p><h2>Clásicos para la mesa</h2></div><p>Comidas caseras para<br>compartir sin apuro.</p></div>
         <div class="recipe-grid" id="savory-grid" aria-live="polite"></div>
       </div>
+    </section>
+    <section class="weekly-planner wrap" id="plan-semanal" aria-labelledby="planner-title">
+      <div class="planner-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> Organiza tu semana</p><h2 id="planner-title">Menú para compartir</h2><p>Guarda recetas por día y arma tu semana a tu ritmo.</p></div><button class="planner-clear" id="clear-plan" type="button">Vaciar semana</button></div>
+      <div class="planner-days" id="planner-days" aria-live="polite"></div>
     </section>
     <section class="note-section wrap" id="sobre"><div class="note-scribble" aria-hidden="true">✿</div><div class="note-copy"><p class="eyebrow">Una nota desde la cocina</p><h2>Sabores para<br>compartir.</h2><p>Bon Appetit nació para guardar esas recetas que reúnen a todos alrededor de la mesa. Ideas dulces y saladas, explicadas con calma y hechas para disfrutar una porción más.</p><a href="#recetas" class="text-link">Busca tu próximo favorito <span>→</span></a></div><div class="note-image" role="img" aria-label="Una mesa con recetas caseras para compartir"></div><span class="note-signoff">Con cariño, Linda <span>♡</span></span></section>
   </main>

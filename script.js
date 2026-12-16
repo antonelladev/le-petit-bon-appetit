@@ -174,7 +174,12 @@ const savedToggle = document.querySelector('.saved-toggle');
 const dialog = document.querySelector('#recipe-dialog');
 const surpriseButton = document.querySelector('#surprise-recipe');
 const toast = document.querySelector('#site-toast');
-let activeFilter = 'todas';
+const maxTimeSelect = document.querySelector('#max-time');
+const resultsCount = document.querySelector('#results-count');
+const plannerDays = document.querySelector('#planner-days');
+const clearPlanButton = document.querySelector('#clear-plan');
+const weekDays = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+const selectedFilters = new Set();
 let showSaved = false;
 let saved;
 try {
@@ -184,15 +189,28 @@ try {
 }
 let lastSurpriseId = '';
 let toastTimer;
+let weeklyPlan;
+try {
+  weeklyPlan = JSON.parse(localStorage.getItem('bonappetit-weekly-plan') || '{}');
+} catch {
+  weeklyPlan = {};
+}
+if (!weeklyPlan || typeof weeklyPlan !== 'object' || Array.isArray(weeklyPlan)) weeklyPlan = {};
+
+function getVisibleRecipes(list) {
+  const query = search.value.trim().toLocaleLowerCase('es');
+  const maxTime = Number(maxTimeSelect.value);
+  return list.filter(recipe => {
+    const matchesFilters = !selectedFilters.size || selectedFilters.has(recipe.category);
+    const matchesSaved = !showSaved || saved.has(recipe.id);
+    const matchesTime = !maxTime || recipe.time <= maxTime;
+    const text = `${recipe.title} ${recipe.tag} ${recipe.description} ${recipe.ingredients.join(' ')}`.toLocaleLowerCase('es');
+    return matchesFilters && matchesSaved && matchesTime && text.includes(query);
+  });
+}
 
 function render() {
-  const query = search.value.trim().toLocaleLowerCase('es');
-  const visible = recipes.filter(recipe => {
-    const matchesFilter = activeFilter === 'todas' || recipe.category === activeFilter;
-    const matchesSaved = !showSaved || saved.has(recipe.id);
-    const text = `${recipe.title} ${recipe.tag} ${recipe.description} ${recipe.ingredients.join(' ')}`.toLocaleLowerCase('es');
-    return matchesFilter && matchesSaved && text.includes(query);
-  });
+  const visible = getVisibleRecipes(recipes);
 
   grid.innerHTML = visible.map((recipe, index) => `
     <article class="recipe-card" style="--card-index:${index}">
@@ -208,15 +226,16 @@ function render() {
         <button class="text-link" data-recipe="${recipe.id}">Ver receta <span>→</span></button>
       </div>
     </article>`).join('');
-  empty.hidden = visible.length > 0;
+  empty.hidden = getVisibleRecipes(allRecipes).length > 0;
   empty.innerHTML = showSaved
     ? '<span class="empty-flower" aria-hidden="true">♡</span><span>Tus postres favoritos aparecerán aquí. Guarda uno con el corazón para tenerlo a mano.</span>'
     : '<span class="empty-flower" aria-hidden="true">✿</span><span>No encontramos ese postre. Prueba con otro nombre o ingrediente.</span>';
   savedCount.textContent = saved.size;
+  resultsCount.textContent = `${getVisibleRecipes(allRecipes).length} ${getVisibleRecipes(allRecipes).length === 1 ? 'receta' : 'recetas'} encontradas`;
 }
 
 function renderSavory() {
-  const visible = savoryRecipes.filter(recipe => !showSaved || saved.has(recipe.id));
+  const visible = getVisibleRecipes(savoryRecipes);
   savoryGrid.innerHTML = visible.map((recipe, index) => `
     <article class="recipe-card" style="--card-index:${index}">
       <div class="recipe-visual">
@@ -230,7 +249,44 @@ function renderSavory() {
         <p class="card-description">${recipe.description}</p>
         <button class="text-link" data-recipe="${recipe.id}">Ver receta <span>→</span></button>
       </div>
-    </article>`).join('');
+  </article>`).join('');
+  savoryGrid.hidden = visible.length === 0;
+}
+
+function scaledIngredient(ingredient, factor) {
+  const match = ingredient.match(/^(\d+(?:[.,]\d+)?|[½¼¾⅓⅔])([½¼¾⅓⅔]?)(?=\s|$)/);
+  if (!match) return ingredient;
+  const fractionValues = { '': 0, '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3 };
+  const base = Number(match[1].replace(',', '.')) || fractionValues[match[1]] || 0;
+  const amount = (base + fractionValues[match[2]]) * factor;
+  const formatted = Number.isInteger(amount) ? String(amount) : amount.toFixed(2).replace(/0+$/, '').replace(/\.$/, '').replace('.', ',');
+  return `${formatted}${ingredient.slice(match[0].length)}`;
+}
+
+function persistWeeklyPlan() {
+  try {
+    localStorage.setItem('bonappetit-weekly-plan', JSON.stringify(weeklyPlan));
+  } catch {
+    showToast('No se pudo guardar el menú en este dispositivo.');
+  }
+}
+
+function renderWeeklyPlan() {
+  plannerDays.innerHTML = weekDays.map((day, index) => {
+    const ids = Array.isArray(weeklyPlan[index]) ? weeklyPlan[index] : [];
+    const items = ids.map(id => allRecipes.find(recipe => recipe.id === id)).filter(Boolean);
+    return `<article class="planner-day"><h3>${day}<span>${items.length ? `${items.length} ${items.length === 1 ? 'receta' : 'recetas'}` : 'Libre'}</span></h3>${items.length ? `<ul>${items.map(recipe => `<li><button type="button" class="planner-recipe" data-recipe="${recipe.id}">${recipe.title}</button><button type="button" class="planner-remove" data-remove-day="${index}" data-remove-recipe="${recipe.id}" aria-label="Quitar ${recipe.title} del ${day}">×</button></li>`).join('')}</ul>` : '<p>Una idea rica puede ir aquí.</p>'}</article>`;
+  }).join('');
+}
+
+function addToWeeklyPlan(recipeId, dayIndex) {
+  const day = String(dayIndex);
+  if (!Array.isArray(weeklyPlan[day])) weeklyPlan[day] = [];
+  if (!weeklyPlan[day].includes(recipeId)) weeklyPlan[day].push(recipeId);
+  persistWeeklyPlan();
+  renderWeeklyPlan();
+  const recipe = allRecipes.find(item => item.id === recipeId);
+  showToast(`${recipe?.title || 'Receta'} añadida al ${weekDays[dayIndex].toLowerCase()}`);
 }
 
 function renderCarousel() {
@@ -344,16 +400,39 @@ function showRecipe(id) {
       <p class="eyebrow">Receta casera · ◷ ${recipe.time} min</p>
       <h2>${recipe.title}</h2>
       <p>${recipe.description}</p>
-      <div class="recipe-tools"><button type="button" class="recipe-tool" data-copy-ingredients="${recipe.id}">Copiar ingredientes</button><button type="button" class="recipe-tool" data-share-recipe="${recipe.id}">Compartir receta</button></div>
-      <h3>Vas a necesitar</h3><ul class="ingredient-checklist">${recipe.ingredients.map(item => `<li><label class="check-row"><input type="checkbox" class="ingredient-check"><span>${item}</span></label></li>`).join('')}</ul>
+      <div class="recipe-tools"><button type="button" class="recipe-tool" data-copy-ingredients="${recipe.id}">Copiar ingredientes</button><button type="button" class="recipe-tool" data-share-recipe="${recipe.id}">Compartir receta</button><button type="button" class="recipe-tool" data-print-recipe>Imprimir receta</button></div>
+      <div class="servings-control"><label for="servings-count">Porciones</label><div><button type="button" data-servings-step="-1" aria-label="Restar una porción">−</button><input id="servings-count" type="number" min="1" max="30" step="1" value="${recipe.servings || 6}" inputmode="numeric"><button type="button" data-servings-step="1" aria-label="Sumar una porción">+</button></div></div>
+      <div class="planner-add"><label for="plan-day-select">Añadir al menú del</label><select id="plan-day-select">${weekDays.map((day, index) => `<option value="${index}">${day}</option>`).join('')}</select><button type="button" class="recipe-tool" data-add-to-plan="${recipe.id}">Añadir a mi semana</button></div>
+      <h3>Vas a necesitar <span class="servings-note">· cantidades para <span id="servings-label">${recipe.servings || 6}</span></span></h3><ul class="ingredient-checklist">${recipe.ingredients.map(item => `<li><label class="check-row"><input type="checkbox" class="ingredient-check"><span class="scaled-ingredient" data-ingredient="${item.replaceAll('"', '&quot;')}">${item}</span></label></li>`).join('')}</ul>
       <h3 class="steps-heading">Manos a la obra <span class="step-progress" role="status" aria-live="polite">0 de ${recipe.steps.length} pasos listos</span></h3>
       <ol class="steps-checklist">${recipe.steps.map(item => `<li><label class="check-row"><input type="checkbox" class="step-check"><span>${item}</span></label></li>`).join('')}</ol>
     </div>`;
   dialog.showModal();
   document.body.classList.add('dialog-open');
+  const servingsInput = dialog.querySelector('#servings-count');
+  const servingsLabel = dialog.querySelector('#servings-label');
+  const updateServings = () => {
+    const servings = Math.max(1, Math.min(30, Number(servingsInput.value) || 1));
+    servingsInput.value = servings;
+    servingsLabel.textContent = servings;
+    dialog.querySelectorAll('.scaled-ingredient').forEach(item => {
+      item.textContent = scaledIngredient(item.dataset.ingredient, servings / (recipe.servings || 6));
+    });
+  };
+  servingsInput.addEventListener('input', updateServings);
+  dialog.querySelectorAll('[data-servings-step]').forEach(button => button.addEventListener('click', () => {
+    servingsInput.value = Math.max(1, Math.min(30, Number(servingsInput.value) + Number(button.dataset.servingsStep)));
+    updateServings();
+  }));
+  const today = (new Date().getDay() + 6) % 7;
+  dialog.querySelector('#plan-day-select').value = String(today);
 }
 
 async function handleRecipeToolClick(event) {
+  const printButton = event.target.closest('[data-print-recipe]');
+  if (printButton) return window.print();
+  const planButton = event.target.closest('[data-add-to-plan]');
+  if (planButton) return addToWeeklyPlan(planButton.dataset.addToPlan, Number(dialog.querySelector('#plan-day-select').value));
   const copyButton = event.target.closest('[data-copy-ingredients]');
   const shareButton = event.target.closest('[data-share-recipe]');
   const id = copyButton?.dataset.copyIngredients || shareButton?.dataset.shareRecipe;
@@ -395,6 +474,18 @@ const handleGridClick = event => {
 };
 grid.addEventListener('click', handleGridClick);
 savoryGrid.addEventListener('click', handleGridClick);
+plannerDays.addEventListener('click', event => {
+  const removeButton = event.target.closest('[data-remove-recipe]');
+  if (removeButton) {
+    const day = removeButton.dataset.removeDay;
+    weeklyPlan[day] = (weeklyPlan[day] || []).filter(id => id !== removeButton.dataset.removeRecipe);
+    persistWeeklyPlan();
+    renderWeeklyPlan();
+    return;
+  }
+  const recipeButton = event.target.closest('[data-recipe]');
+  if (recipeButton) showRecipe(recipeButton.dataset.recipe);
+});
 carouselTrack.addEventListener('click', event => {
   const button = event.target.closest('[data-recipe]');
   if (button) showRecipe(button.dataset.recipe);
@@ -430,16 +521,35 @@ carouselTrack.addEventListener('keydown', event => {
 });
 carouselTrack.addEventListener('scroll', updateCarousel, { passive: true });
 window.addEventListener('resize', updateCarousel);
-search.addEventListener('input', render);
+search.addEventListener('input', () => { render(); renderSavory(); });
 chips.forEach(chip => chip.addEventListener('click', () => {
-  activeFilter = chip.dataset.filter;
+  if (chip.dataset.filter === 'todas') selectedFilters.clear();
+  else if (selectedFilters.has(chip.dataset.filter)) selectedFilters.delete(chip.dataset.filter);
+  else selectedFilters.add(chip.dataset.filter);
   chips.forEach(item => {
-    const isActive = item === chip;
+    const isActive = item.dataset.filter === 'todas' ? selectedFilters.size === 0 : selectedFilters.has(item.dataset.filter);
     item.classList.toggle('active', isActive);
     item.setAttribute('aria-pressed', String(isActive));
   });
   render();
+  renderSavory();
 }));
+maxTimeSelect.addEventListener('change', () => { render(); renderSavory(); });
+document.querySelector('#clear-filters').addEventListener('click', () => {
+  search.value = '';
+  maxTimeSelect.value = '0';
+  selectedFilters.clear();
+  showSaved = false;
+  chips.forEach(chip => {
+    const isAll = chip.dataset.filter === 'todas';
+    chip.classList.toggle('active', isAll);
+    chip.setAttribute('aria-pressed', String(isAll));
+  });
+  savedToggle.setAttribute('aria-pressed', 'false');
+  savedToggle.querySelector('span').textContent = '♡';
+  render();
+  renderSavory();
+});
 surpriseButton.addEventListener('click', () => {
   const options = allRecipes.filter(recipe => recipe.id !== lastSurpriseId);
   const recipe = options[Math.floor(Math.random() * options.length)];
@@ -468,6 +578,12 @@ dialog.querySelector('.dialog-body').addEventListener('change', event => {
   const checks = [...dialog.querySelectorAll('.step-check')];
   const completed = checks.filter(check => check.checked).length;
   dialog.querySelector('.step-progress').textContent = `${completed} de ${checks.length} pasos listos`;
+});
+clearPlanButton.addEventListener('click', () => {
+  weeklyPlan = {};
+  persistWeeklyPlan();
+  renderWeeklyPlan();
+  showToast('Tu semana quedó libre');
 });
 
 const menu = document.querySelector('.menu-toggle');
@@ -506,6 +622,7 @@ if ('IntersectionObserver' in window) {
 render();
 renderSavory();
 renderCarousel();
+renderWeeklyPlan();
 startCarouselAutoplay();
 const requestedRecipe = new URLSearchParams(window.location.search).get('receta');
 if (requestedRecipe) showRecipe(requestedRecipe);

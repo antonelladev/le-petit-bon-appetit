@@ -326,3 +326,78 @@ body{background:var(--paper);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Search, planning, serving controls and print layout */
+.filter-row{align-items:flex-start;gap:16px;flex-direction:column}
+.filters{width:100%;flex-wrap:wrap;gap:8px}
+.recipe-actions{width:100%;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px}
+.time-filter{display:inline-flex;align-items:center;gap:7px;color:#59644f;font-size:12px}
+.time-filter select,.planner-add select{min-height:44px;padding:8px 30px 8px 12px;border:1px solid #cbd2c1;border-radius:999px;background:#fbf8ef;color:#40583b;font:inherit}
+.filter-reset,.planner-clear{min-height:44px;padding:8px 12px;border:0;background:transparent;color:#6c7662;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.filter-reset:hover,.planner-clear:hover{color:#a45f6e}
+.results-count{margin:-8px 0 18px;color:#627158;font-size:12px}
+.weekly-planner{padding-top:68px;padding-bottom:76px}
+.planner-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}
+.planner-heading .eyebrow{margin-bottom:10px}
+.planner-heading h2{margin-bottom:8px}
+.planner-heading>div>p:last-child{margin:0;color:#6b6b60;font-size:13px}
+.planner-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.planner-day{min-width:0;min-height:130px;padding:14px 12px;border:1px solid #dce1d3;border-radius:14px;background:#f6f5ec;transition:transform .2s,border-color .2s,box-shadow .2s}
+.planner-day:hover{transform:translateY(-3px);border-color:#aebba2;box-shadow:0 8px 20px #53644412}
+.planner-day h3{display:flex;flex-direction:column;gap:4px;margin:0 0 11px;color:#4b6045;font:600 14px var(--sans);letter-spacing:0}
+.planner-day h3 span,.planner-day>p{color:#77776d;font:11px/1.5 var(--sans)}
+.planner-day>p{margin:0}
+.planner-day ul{list-style:none;margin:0;padding:0}
+.planner-day li{display:flex;align-items:flex-start;justify-content:space-between;gap:4px;padding:5px 0;border-top:1px solid #e0e4d9}
+.planner-recipe{min-width:0;padding:2px 0;border:0;background:none;color:#394a35;text-align:left;font-size:11px;line-height:1.4;cursor:pointer}
+.planner-recipe:hover{text-decoration:underline;text-underline-offset:2px}
+.planner-remove{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:#8c6b65;font-size:18px;cursor:pointer}
+.planner-remove:hover{background:#f1e2df}
+.servings-control{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 4px;padding:12px 0;border-top:1px solid #e0ddd3;border-bottom:1px solid #e0ddd3;color:#53644b;font-size:13px}
+.servings-control>div{display:flex;align-items:center;gap:8px}
+.servings-control button{width:36px;height:36px;border:1px solid #cbd2c1;border-radius:50%;background:#f3f4eb;color:#40583b;font-size:18px;cursor:pointer}
+.servings-control input{width:48px;height:38px;border:1px solid #d7dbcf;border-radius:9px;background:#fffdf8;color:#394a35;text-align:center;font:600 14px var(--sans);appearance:textfield}
+.servings-control input::-webkit-inner-spin-button,.servings-control input::-webkit-outer-spin-button{appearance:none;margin:0}
+.servings-note{font:12px var(--sans);letter-spacing:0;color:#71806a}
+.planner-add{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:12px 0 20px;padding:12px;border:1px solid #dce1d3;border-radius:12px;background:#f5f5ec}
+.planner-add>label{color:#54644d;font-size:12px}
+.planner-add .recipe-tool{margin-left:auto}
+.recipe-tools [data-print-recipe]{background:#fff9f6;border-color:#e1ceca;color:#765c53}
+#plan-semanal{scroll-margin-top:100px}
+@media(max-width:900px){.planner-days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){
+  .recipe-actions{justify-content:space-between;gap:7px}
+  .time-filter{width:100%;justify-content:flex-end}
+  .filter-reset{margin-left:auto}
+  .weekly-planner{padding-top:48px;padding-bottom:55px}
+  .planner-heading{align-items:flex-start}
+  .planner-heading h2{font-size:29px}
+  .planner-heading>div>p:last-child{font-size:12px}
+  .planner-clear{flex:none;padding-inline:4px;font-size:11px}
+  .planner-days{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .planner-day{min-height:120px;padding:12px 10px}
+  .planner-add{align-items:flex-start}
+  .planner-add>label{width:100%;align-self:center}
+  .planner-add select{flex:1}
+  .planner-add .recipe-tool{margin-left:0}
+}
+@media print{
+  @page{margin:16mm}
+  body *{visibility:hidden!important}
+  body{background:#fff!important;color:#222!important}
+  .recipe-dialog[open],.recipe-dialog[open] *{visibility:visible!important}
+  .recipe-dialog[open]{position:absolute!important;inset:0!important;width:100%!important;max-width:none!important;max-height:none!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#222!important}
+  .recipe-dialog::backdrop{display:none!important}
+  .dialog-body{display:block!important}
+  .dialog-image,.dialog-close,.recipe-tools,.servings-control,.planner-add,.check-row input,.step-progress{display:none!important}
+  .dialog-copy{padding:0!important}
+  .dialog-copy h2{margin:0 0 8px!important;font-size:26pt!important}
+  .dialog-copy .eyebrow{color:#555!important}
+  .dialog-copy>p{color:#444!important;font-size:11pt!important}
+  .dialog-copy h3{margin:18px 0 7px!important;font-size:15pt!important;break-after:avoid}
+  .dialog-copy ul,.dialog-copy ol{padding-left:0!important;color:#222!important;font-size:11pt!important;line-height:1.55!important}
+  .dialog-copy li{break-inside:avoid}
+  .check-row{padding:2px 0!important;color:#222!important}
+  .steps-heading{display:block!important}
+  .servings-note{color:#555!important}
+}
