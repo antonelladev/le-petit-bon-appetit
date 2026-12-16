@@ -174,12 +174,16 @@ const savedToggle = document.querySelector('.saved-toggle');
 const dialog = document.querySelector('#recipe-dialog');
 const surpriseButton = document.querySelector('#surprise-recipe');
 const toast = document.querySelector('#site-toast');
-const maxTimeSelect = document.querySelector('#max-time');
+const maxTimeTrigger = document.querySelector('#max-time-trigger');
+const maxTimeValue = document.querySelector('#max-time-value');
+const maxTimeMenu = document.querySelector('#max-time-options');
+const timeOptions = [...document.querySelectorAll('.time-option')];
 const resultsCount = document.querySelector('#results-count');
 const plannerDays = document.querySelector('#planner-days');
 const clearPlanButton = document.querySelector('#clear-plan');
 const weekDays = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 const selectedFilters = new Set();
+let maxTime = 0;
 let showSaved = false;
 let saved;
 try {
@@ -199,7 +203,6 @@ if (!weeklyPlan || typeof weeklyPlan !== 'object' || Array.isArray(weeklyPlan)) 
 
 function getVisibleRecipes(list) {
   const query = search.value.trim().toLocaleLowerCase('es');
-  const maxTime = Number(maxTimeSelect.value);
   return list.filter(recipe => {
     const matchesFilters = !selectedFilters.size || selectedFilters.has(recipe.category);
     const matchesSaved = !showSaved || saved.has(recipe.id);
@@ -534,10 +537,74 @@ chips.forEach(chip => chip.addEventListener('click', () => {
   render();
   renderSavory();
 }));
-maxTimeSelect.addEventListener('change', () => { render(); renderSavory(); });
+function closeTimeMenu({ restoreFocus = false } = {}) {
+  maxTimeMenu.hidden = true;
+  maxTimeTrigger.setAttribute('aria-expanded', 'false');
+  if (restoreFocus) maxTimeTrigger.focus();
+}
+
+function selectMaxTime(value) {
+  maxTime = Number(value);
+  const selectedOption = timeOptions.find(option => Number(option.dataset.time) === maxTime);
+  maxTimeValue.textContent = maxTime ? `Hasta ${maxTime} min` : 'Cualquier tiempo';
+  timeOptions.forEach(option => {
+    const selected = option === selectedOption;
+    option.setAttribute('aria-selected', String(selected));
+    option.tabIndex = selected ? 0 : -1;
+  });
+  closeTimeMenu({ restoreFocus: true });
+  render();
+  renderSavory();
+}
+
+function openTimeMenu() {
+  maxTimeMenu.hidden = false;
+  maxTimeTrigger.setAttribute('aria-expanded', 'true');
+  (timeOptions.find(option => Number(option.dataset.time) === maxTime) || timeOptions[0]).focus();
+}
+
+maxTimeTrigger.addEventListener('click', () => {
+  if (maxTimeMenu.hidden) openTimeMenu();
+  else closeTimeMenu();
+});
+timeOptions.forEach(option => option.addEventListener('click', () => selectMaxTime(option.dataset.time)));
+maxTimeMenu.addEventListener('keydown', event => {
+  const index = timeOptions.indexOf(document.activeElement);
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    closeTimeMenu({ restoreFocus: true });
+    return;
+  }
+  let nextIndex = index;
+  if (event.key === 'ArrowDown') nextIndex = (index + 1) % timeOptions.length;
+  else if (event.key === 'ArrowUp') nextIndex = (index - 1 + timeOptions.length) % timeOptions.length;
+  else if (event.key === 'Home') nextIndex = 0;
+  else if (event.key === 'End') nextIndex = timeOptions.length - 1;
+  else if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    if (index >= 0) selectMaxTime(timeOptions[index].dataset.time);
+    return;
+  } else return;
+  event.preventDefault();
+  timeOptions[nextIndex].focus();
+});
+document.addEventListener('click', event => {
+  if (!document.querySelector('#time-select').contains(event.target) && !maxTimeMenu.hidden) closeTimeMenu();
+});
+maxTimeTrigger.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowDown' && event.key !== 'Enter' && event.key !== ' ') return;
+  event.preventDefault();
+  openTimeMenu();
+});
 document.querySelector('#clear-filters').addEventListener('click', () => {
   search.value = '';
-  maxTimeSelect.value = '0';
+  maxTime = 0;
+  maxTimeValue.textContent = 'Cualquier tiempo';
+  timeOptions.forEach(option => {
+    const selected = option.dataset.time === '0';
+    option.setAttribute('aria-selected', String(selected));
+    option.tabIndex = selected ? 0 : -1;
+  });
   selectedFilters.clear();
   showSaved = false;
   chips.forEach(chip => {
