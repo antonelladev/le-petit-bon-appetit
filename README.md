@@ -11,6 +11,9 @@ Un recetario digital para cocinar y compartir. Bon Appetit reúne postres clási
 
 Vista previa del sitio: [Bon Appetit en GitHub Pages](https://antonelladev.github.io/le-petit-bon-appetit/).
 
+<img width="1280" height="640" alt="Screenshot1" src="https://github.com/user-attachments/assets/5a392f87-4821-4393-995f-4697fdf6efaa" />
+
+
 ## Funciones
 
 - Doce recetas dulces y nueve saladas, con ingredientes, preparación y tiempo estimado.
